@@ -1,0 +1,349 @@
+{
+  "app": "温室能耗归因与异常预警平台",
+  "provenance": "synthetic_demo_only_not_field_measurement",
+  "raw": {
+    "environment": {
+      "python": "3.11.9",
+      "pandas": "3.1.2",
+      "scikit_learn": "1.9.1"
+    },
+    "params": {
+      "days": 45,
+      "area_m2": 1000.0,
+      "seed": 42,
+      "strategy": "vote"
+    },
+    "anomaly_metrics": [
+      {
+        "preset": "winter",
+        "preset_cn": "冬季",
+        "method": "rule",
+        "method_label": "规则阈值",
+        "tp": 16,
+        "fp": 0,
+        "fn": 19,
+        "flagged_hours": 16,
+        "precision": 1.0,
+        "recall": 0.45714285714285713,
+        "f1": 0.6274509803921569
+      },
+      {
+        "preset": "winter",
+        "preset_cn": "冬季",
+        "method": "residual",
+        "method_label": "稳健残差 MAD",
+        "tp": 35,
+        "fp": 3,
+        "fn": 0,
+        "flagged_hours": 38,
+        "precision": 0.9210526315789473,
+        "recall": 1.0,
+        "f1": 0.958904109589041
+      },
+      {
+        "preset": "winter",
+        "preset_cn": "冬季",
+        "method": "isolation",
+        "method_label": "孤立森林",
+        "tp": 32,
+        "fp": 12,
+        "fn": 3,
+        "flagged_hours": 44,
+        "precision": 0.7272727272727273,
+        "recall": 0.9142857142857143,
+        "f1": 0.810126582278481
+      },
+      {
+        "preset": "winter",
+        "preset_cn": "冬季",
+        "method": "ensemble",
+        "method_label": "至少 2 票（均衡，默认）",
+        "tp": 32,
+        "fp": 1,
+        "fn": 3,
+        "flagged_hours": 33,
+        "precision": 0.9696969696969697,
+        "recall": 0.9142857142857143,
+        "f1": 0.9411764705882354
+      },
+      {
+        "preset": "transition",
+        "preset_cn": "过渡季",
+        "method": "rule",
+        "method_label": "规则阈值",
+        "tp": 16,
+        "fp": 0,
+        "fn": 19,
+        "flagged_hours": 16,
+        "precision": 1.0,
+        "recall": 0.45714285714285713,
+        "f1": 0.6274509803921569
+      },
+      {
+        "preset": "transition",
+        "preset_cn": "过渡季",
+        "method": "residual",
+        "method_label": "稳健残差 MAD",
+        "tp": 35,
+        "fp": 50,
+        "fn": 0,
+        "flagged_hours": 85,
+        "precision": 0.4117647058823529,
+        "recall": 1.0,
+        "f1": 0.5833333333333334
+      },
+      {
+        "preset": "transition",
+        "preset_cn": "过渡季",
+        "method": "isolation",
+        "method_label": "孤立森林",
+        "tp": 31,
+        "fp": 13,
+        "fn": 4,
+        "flagged_hours": 44,
+        "precision": 0.7045454545454546,
+        "recall": 0.8857142857142857,
+        "f1": 0.7848101265822784
+      },
+      {
+        "preset": "transition",
+        "preset_cn": "过渡季",
+        "method": "ensemble",
+        "method_label": "至少 2 票（均衡，默认）",
+        "tp": 31,
+        "fp": 9,
+        "fn": 4,
+        "flagged_hours": 40,
+        "precision": 0.775,
+        "recall": 0.8857142857142857,
+        "f1": 0.8266666666666667
+      },
+      {
+        "preset": "summer",
+        "preset_cn": "夏季",
+        "method": "rule",
+        "method_label": "规则阈值",
+        "tp": 10,
+        "fp": 0,
+        "fn": 25,
+        "flagged_hours": 10,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444445
+      },
+      {
+        "preset": "summer",
+        "preset_cn": "夏季",
+        "method": "residual",
+        "method_label": "稳健残差 MAD",
+        "tp": 35,
+        "fp": 28,
+        "fn": 0,
+        "flagged_hours": 63,
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1": 0.7142857142857143
+      },
+      {
+        "preset": "summer",
+        "preset_cn": "夏季",
+        "method": "isolation",
+        "method_label": "孤立森林",
+        "tp": 26,
+        "fp": 18,
+        "fn": 9,
+        "flagged_hours": 44,
+        "precision": 0.5909090909090909,
+        "recall": 0.7428571428571429,
+        "f1": 0.6582278481012659
+      },
+      {
+        "preset": "summer",
+        "preset_cn": "夏季",
+        "method": "ensemble",
+        "method_label": "至少 2 票（均衡，默认）",
+        "tp": 26,
+        "fp": 1,
+        "fn": 9,
+        "flagged_hours": 27,
+        "precision": 0.9629629629629629,
+        "recall": 0.7428571428571429,
+        "f1": 0.8387096774193549
+      }
+    ],
+    "attribution_metrics": [
+      {
+        "preset": "winter",
+        "train_r2": 0.9334448190426418,
+        "test_r2": 0.9390692788164666,
+        "train_mae_kwh": 1.8207191947251158,
+        "test_mae_kwh": 1.7172691087332408,
+        "cv_mae_mean_kwh": 2.424299980248217,
+        "train_rows": 864,
+        "test_rows": 216
+      },
+      {
+        "preset": "transition",
+        "train_r2": 0.8084950012596437,
+        "test_r2": 0.7713541765960121,
+        "train_mae_kwh": 3.076127685852992,
+        "test_mae_kwh": 3.2853370889058033,
+        "cv_mae_mean_kwh": 3.317850457606346,
+        "train_rows": 864,
+        "test_rows": 216
+      },
+      {
+        "preset": "summer",
+        "train_r2": 0.9530219328995637,
+        "test_r2": 0.8967766533905017,
+        "train_mae_kwh": 1.2387280125149358,
+        "test_mae_kwh": 1.4647204149763067,
+        "cv_mae_mean_kwh": 1.490904762517178,
+        "train_rows": 864,
+        "test_rows": 216
+      }
+    ],
+    "conservation": [
+      {
+        "preset": "winter",
+        "preset_cn": "冬季",
+        "hours": 1080,
+        "total_kwh": 41722.505000000005,
+        "component_sum_kwh": 41722.505,
+        "component_diff_kwh": -7.275957614183426e-12,
+        "max_hour_component_diff_kwh": 2.842170943040401e-14,
+        "intensity_kwh_m2": 41.722505000000005,
+        "carbon_tco2_at_055": 22.947377750000005,
+        "anomaly_hours": 33,
+        "anomaly_share_pct": 3.0555555555555554
+      },
+      {
+        "preset": "transition",
+        "preset_cn": "过渡季",
+        "hours": 1080,
+        "total_kwh": 20142.164000000004,
+        "component_sum_kwh": 20142.163999999997,
+        "component_diff_kwh": -7.275957614183426e-12,
+        "max_hour_component_diff_kwh": 1.4210854715202004e-14,
+        "intensity_kwh_m2": 20.142164000000005,
+        "carbon_tco2_at_055": 11.078190200000003,
+        "anomaly_hours": 40,
+        "anomaly_share_pct": 3.7037037037037033
+      },
+      {
+        "preset": "summer",
+        "preset_cn": "夏季",
+        "hours": 1080,
+        "total_kwh": 25575.425000000003,
+        "component_sum_kwh": 25575.425000000003,
+        "component_diff_kwh": 0.0,
+        "max_hour_component_diff_kwh": 1.4210854715202004e-14,
+        "intensity_kwh_m2": 25.575425000000003,
+        "carbon_tco2_at_055": 14.066483750000003,
+        "anomaly_hours": 27,
+        "anomaly_share_pct": 2.5
+      }
+    ],
+    "counterfactual_minus5c": [
+      {
+        "preset": "winter",
+        "delta_outdoor_c": -5.0,
+        "delta_mean_kwh_per_hour": 6.007504299290704,
+        "ood_row_share_pct": 17.5
+      },
+      {
+        "preset": "transition",
+        "delta_outdoor_c": -5.0,
+        "delta_mean_kwh_per_hour": 5.340718165636039,
+        "ood_row_share_pct": 16.574074074074076
+      },
+      {
+        "preset": "summer",
+        "delta_outdoor_c": -5.0,
+        "delta_mean_kwh_per_hour": -4.841267536369725,
+        "ood_row_share_pct": 11.11111111111111
+      }
+    ],
+    "winter_waterfall_summary": {
+      "reference_prediction_kwh": 29.087009014159683,
+      "model_prediction_kwh": 38.84914781427781,
+      "actual_mean_kwh": 38.857226851851856,
+      "residual_mean_kwh": 0.008079037574042047,
+      "driver_net_effect_kwh": 9.762138800118121,
+      "sample_hours": 216
+    }
+  },
+  "formatted": {
+    "anom_full_rows_md": [
+      "| winter | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |",
+      "| winter | 稳健残差 MAD | 35 | 3 | 0 | 0.921 | 1.000 | 0.959 |",
+      "| winter | 孤立森林 | 32 | 12 | 3 | 0.727 | 0.914 | 0.810 |",
+      "| winter | 至少 2 票（均衡，默认） | 32 | 1 | 3 | 0.970 | 0.914 | 0.941 |",
+      "| transition | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |",
+      "| transition | 稳健残差 MAD | 35 | 50 | 0 | 0.412 | 1.000 | 0.583 |",
+      "| transition | 孤立森林 | 31 | 13 | 4 | 0.705 | 0.886 | 0.785 |",
+      "| transition | 至少 2 票（均衡，默认） | 31 | 9 | 4 | 0.775 | 0.886 | 0.827 |",
+      "| summer | 规则阈值 | 10 | 0 | 25 | 1.000 | 0.286 | 0.444 |",
+      "| summer | 稳健残差 MAD | 35 | 28 | 0 | 0.556 | 1.000 | 0.714 |",
+      "| summer | 孤立森林 | 26 | 18 | 9 | 0.591 | 0.743 | 0.658 |",
+      "| summer | 至少 2 票（均衡，默认） | 26 | 1 | 9 | 0.963 | 0.743 | 0.839 |"
+    ],
+    "anom_readme_rows_md": [
+      "| winter | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |",
+      "| winter | 稳健残差 MAD | 35 | 3 | 0 | 0.921 | 1.000 | 0.959 |",
+      "| winter | 孤立森林 | 32 | 12 | 3 | 0.727 | 0.914 | 0.810 |",
+      "| winter | **投票融合（≥2 票，默认）** | **32** | **1** | **3** | **0.970** | **0.914** | **0.941** |",
+      "| transition | **投票融合（≥2 票）** | 31 | 9 | 4 | 0.775 | 0.886 | 0.827 |",
+      "| summer | **投票融合（≥2 票）** | 26 | 1 | 9 | 0.963 | 0.743 | 0.839 |"
+    ],
+    "attr_md_rows": [
+      "| winter | 0.933 | 0.939 | 1.717 | 2.424 |",
+      "| transition | 0.808 | 0.771 | 3.285 | 3.318 |",
+      "| summer | 0.953 | 0.897 | 1.465 | 1.491 |"
+    ],
+    "attr_full_rows_md": [
+      "| winter | 0.933 | 0.939 | 1.717 | 2.424 | 864/216 |",
+      "| transition | 0.808 | 0.771 | 3.285 | 3.318 | 864/216 |",
+      "| summer | 0.953 | 0.897 | 1.465 | 1.491 | 864/216 |"
+    ],
+    "cons_md_rows": [
+      "| winter（冬季） | 1,080 | 41,722.51 | 2.84e-14 | 41.723 | 22.95 |",
+      "| transition（过渡季） | 1,080 | 20,142.16 | 1.42e-14 | 20.142 | 11.08 |",
+      "| summer（夏季） | 1,080 | 25,575.43 | 1.42e-14 | 25.575 | 14.07 |"
+    ],
+    "bridge_line": "冬季后 20% 留出时段加法桥接对账：参考 29.087 + 驱动净效应 +9.762 = 模型预测 38.849；加未解释残差 +0.008 = 实际均值 38.857 kWh（后 20% 留出时段 216 小时均值）",
+    "winter_kpi_line": "冬季 45 天合成数据总电量 41,722.51 kWh，分项最大逐时闭合误差 2.84e-14 kWh（浮点精度量级），单位面积强度 41.723 kWh/m²",
+    "cf_rows_md": [
+      "| winter | +6.008 | 17.50 |",
+      "| transition | +5.341 | 16.57 |",
+      "| summer | -4.841 | 11.11 |"
+    ]
+  },
+  "check_strings": [
+    "| winter | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |",
+    "| winter | 稳健残差 MAD | 35 | 3 | 0 | 0.921 | 1.000 | 0.959 |",
+    "| winter | 孤立森林 | 32 | 12 | 3 | 0.727 | 0.914 | 0.810 |",
+    "| winter | **投票融合（≥2 票，默认）** | **32** | **1** | **3** | **0.970** | **0.914** | **0.941** |",
+    "| transition | **投票融合（≥2 票）** | 31 | 9 | 4 | 0.775 | 0.886 | 0.827 |",
+    "| summer | **投票融合（≥2 票）** | 26 | 1 | 9 | 0.963 | 0.743 | 0.839 |",
+    "| winter | 0.933 | 0.939 | 1.717 | 2.424 |",
+    "| transition | 0.808 | 0.771 | 3.285 | 3.318 |",
+    "| summer | 0.953 | 0.897 | 1.465 | 1.491 |",
+    "| winter（冬季） | 1,080 | 41,722.51 | 2.84e-14 | 41.723 | 22.95 |",
+    "| transition（过渡季） | 1,080 | 20,142.16 | 1.42e-14 | 20.142 | 11.08 |",
+    "| summer（夏季） | 1,080 | 25,575.43 | 1.42e-14 | 25.575 | 14.07 |",
+    "冬季后 20% 留出时段加法桥接对账：参考 29.087 + 驱动净效应 +9.762 = 模型预测 38.849；加未解释残差 +0.008 = 实际均值 38.857 kWh（后 20% 留出时段 216 小时均值）",
+    "冬季 45 天合成数据总电量 41,722.51 kWh，分项最大逐时闭合误差 2.84e-14 kWh（浮点精度量级），单位面积强度 41.723 kWh/m²",
+    "docs/images/01_energy_overview.png",
+    "docs/images/02_attribution_decomposition.png",
+    "docs/images/03_anomaly_performance.png",
+    "docs/images/04_counterfactual_scenario.png"
+  ],
+  "png_files": [
+    "01_energy_overview.png",
+    "02_attribution_decomposition.png",
+    "03_anomaly_performance.png",
+    "04_counterfactual_scenario.png"
+  ],
+  "benchmarks_md": "# 合成演示基准结果（可一键复现）\n\n环境：Python 3.11.9 · scikit-learn 1.9.1 · pandas 3.1.2\n参数：days=45，area_m2=1000，seed=42，融合策略 vote（至少 2 票）。\n\n> 口径声明：全部数据来自代码内简化热平衡模拟器；指标仅验证通用算法在该演示分布上的相对行为，不构成现场实测性能承诺。异常检测指标相对合成注入标签做事后评分。\n\n## 1. 异常检测（小时级，相对合成注入标签的事后评分）\n\n| 季节 | 方法 | TP | FP | FN | Precision | Recall | F1 |\n| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| winter | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |\n| winter | 稳健残差 MAD | 35 | 3 | 0 | 0.921 | 1.000 | 0.959 |\n| winter | 孤立森林 | 32 | 12 | 3 | 0.727 | 0.914 | 0.810 |\n| winter | 至少 2 票（均衡，默认） | 32 | 1 | 3 | 0.970 | 0.914 | 0.941 |\n| transition | 规则阈值 | 16 | 0 | 19 | 1.000 | 0.457 | 0.627 |\n| transition | 稳健残差 MAD | 35 | 50 | 0 | 0.412 | 1.000 | 0.583 |\n| transition | 孤立森林 | 31 | 13 | 4 | 0.705 | 0.886 | 0.785 |\n| transition | 至少 2 票（均衡，默认） | 31 | 9 | 4 | 0.775 | 0.886 | 0.827 |\n| summer | 规则阈值 | 10 | 0 | 25 | 1.000 | 0.286 | 0.444 |\n| summer | 稳健残差 MAD | 35 | 28 | 0 | 0.556 | 1.000 | 0.714 |\n| summer | 孤立森林 | 26 | 18 | 9 | 0.591 | 0.743 | 0.658 |\n| summer | 至少 2 票（均衡，默认） | 26 | 1 | 9 | 0.963 | 0.743 | 0.839 |\n\n## 2. 驱动因素归因（时间顺序后 20% 留出集 + 训练内 5 折 TimeSeriesSplit）\n\n| 季节 | Train R² | Test R² | Test MAE (kWh) | CV MAE (kWh) | 训练/测试行数 |\n| --- | ---: | ---: | ---: | ---: | --- |\n| winter | 0.933 | 0.939 | 1.717 | 2.424 | 864/216 |\n| transition | 0.808 | 0.771 | 3.285 | 3.318 | 864/216 |\n| summer | 0.953 | 0.897 | 1.465 | 1.491 | 864/216 |\n\n## 3. 情景推演方向自检（室外温度整体 -5°C，其余模型输入不变）\n\n| 季节 | 平均预测电量变化 (kWh/h) | 越出训练范围行占比 (%) |\n| --- | ---: | ---: |\n| winter | +6.008 | 17.50 |\n| transition | +5.341 | 16.57 |\n| summer | -4.841 | 11.11 |\n\n## 4. 能量守恒与 KPI 确定性对账（非模型指标，可手算复核）\n\n单位面积强度 = 总电量 / 温室面积；估算碳排放 = 总电量 × 演示电网因子 0.55 kgCO₂/kWh ÷ 1000。\n\n| 预设 | 小时数 | 总电量 (kWh) | 分项最大逐时闭合误差 (kWh) | 单位面积强度 (kWh/m²) | 估算碳排放 (tCO₂) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| winter（冬季） | 1,080 | 41,722.51 | 2.84e-14 | 41.723 | 22.95 |\n| transition（过渡季） | 1,080 | 20,142.16 | 1.42e-14 | 20.142 | 11.08 |\n| summer（夏季） | 1,080 | 25,575.43 | 1.42e-14 | 25.575 | 14.07 |\n\n- 冬季 45 天合成数据总电量 41,722.51 kWh，分项最大逐时闭合误差 2.84e-14 kWh（浮点精度量级），单位面积强度 41.723 kWh/m²\n- 冬季后 20% 留出时段加法桥接对账：参考 29.087 + 驱动净效应 +9.762 = 模型预测 38.849；加未解释残差 +0.008 = 实际均值 38.857 kWh（后 20% 留出时段 216 小时均值）\n"
+}

@@ -1,0 +1,20 @@
+{
+  "source": "Open-Meteo Historical Archive API (ERA5 / ERA5-Land reanalysis)",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.80&longitude=123.43&start_date=2022-10-15&end_date=2024-04-15&hourly=temperature_2m&timezone=Asia%2FShanghai",
+  "base_url": "https://archive-api.open-meteo.com/v1/archive",
+  "fetched_at_utc": "2026-12-27T05:31:54Z",
+  "license": "CC BY 4.0 (https://open-meteo.com/en/licence)",
+  "attribution": "Weather data by Open-Meteo.com (ERA5 reanalysis), licensed under CC BY 4.0",
+  "latitude": 41.8,
+  "longitude": 123.43,
+  "location_label": "辽宁沈阳（41.80°N, 123.43°E）",
+  "hourly_variables": [
+    "temperature_2m"
+  ],
+  "timezone": "Asia/Shanghai",
+  "n_hours": 13176,
+  "start_time_local": "2022-10-15T00:00",
+  "end_time_local": "2024-04-15T23:00",
+  "canonical_compact_sha256": "250a7708f4b9dc581e50151d473b8aa14702c2286ee0cca73568378138bec7c3",
+  "data_label": "公开真实气象数据（Open-Meteo ERA5）；负荷侧为显式标注的演示物理负荷模型（非实测温室电耗）"
+}

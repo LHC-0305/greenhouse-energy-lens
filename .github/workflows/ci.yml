@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install CJK fonts for static matplotlib figures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Verify committed README figures and benchmark snapshot consistency
+        run: |
+          python scripts/export_readme_figures.py --check
+          python scripts/export_round2_deepening.py --check
+          python scripts/export_weather_normalization.py --check
+          python scripts/export_open_meteo_case.py --check
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff formatting check
+        run: ruff format --check .
+
+      - name: Clean-room and open-source boundary tests
+        run: python -m pytest tests/test_privacy_boundary.py -q
+
+      - name: Full unit and AppTest suite
+        run: python -m pytest -q
+
+      - name: CLI data generation smoke test
+        shell: bash
+        run: |
+          python scripts/generate_data.py --preset winter --days 7 --out /tmp/gel_smoke.csv --metadata-out /tmp/gel_smoke.meta.json
+          python -c "import pandas as pd, json; d=pd.read_csv('/tmp/gel_smoke.csv'); assert len(d)==168 and d['energy_total_kwh'].ge(0).all(); m=json.load(open('/tmp/gel_smoke.meta.json', encoding='utf-8')); assert m['data_source']=='synthetic_demo_only_not_field_measurement'; print('CLI smoke rows:', len(d))"
+
+  streamlit-health-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Boot Streamlit and verify health endpoint
+        shell: bash
+        run: |
+          python -m streamlit run app.py --server.port=8501 --server.address=127.0.0.1 --server.headless=true > streamlit.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if python -c "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2); sys.exit(0 if r.status==200 else 1)" 2>/dev/null; then
+              echo "Health check passed"
+              python -c "import urllib.request; html=urllib.request.urlopen('http://127.0.0.1:8501/').read().decode('utf-8'); assert '<html' in html.lower()"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Streamlit did not become healthy within timeout. Log tail:"
+          tail -n 80 streamlit.log
+          exit 1

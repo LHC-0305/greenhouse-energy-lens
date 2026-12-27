@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Private, real, competition or unreviewed data — never commit by default
+data/raw/
+data/private/
+data/external/
+data/generated/
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.pkl
+
+# Generated exports and local databases
+exports/
+*.sqlite
+*.sqlite3
+*.db
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

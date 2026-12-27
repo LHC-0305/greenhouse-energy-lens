@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greenhouse-energy-lens"
+version = "0.2.0"
+description = "Clean-room open-source demo platform for greenhouse energy attribution and anomaly alerting."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Greenhouse Energy Lens contributors" }]
+keywords = ["greenhouse", "energy", "anomaly-detection", "explainable-ai", "streamlit"]
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.1,<4",
+    "plotly>=5.20,<7",
+    "matplotlib>=3.8,<4",
+    "openpyxl>=3.1,<4",
+    "scikit-learn>=1.4,<2",
+    "streamlit>=1.50,<2",
+    "threadpoolctl>=3.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+gel-generate-data = "scripts.generate_data:main"
+
+[tool.setuptools]
+packages = [
+    "greenhouse_lens",
+    "greenhouse_lens.data",
+    "greenhouse_lens.analytics",
+    "greenhouse_lens.alerts",
+    "greenhouse_lens.viz",
+    "greenhouse_lens.ui",
+    "greenhouse_lens.ui.views",
+    "scripts",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "error::DeprecationWarning:greenhouse_lens.*",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "data/generated"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
