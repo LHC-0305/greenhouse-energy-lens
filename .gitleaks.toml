@@ -1,0 +1,10 @@
+title = "gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Streamlit UI widget state key in app.py (UI identifier, not a credential)"
+condition = "AND"
+paths = ['''(^|/)app\.py$''']
+regexes = ['''key="synthetic_area_m2"''']
