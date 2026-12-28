@@ -66,7 +66,7 @@ python scripts/export_readme_figures.py --check   # 秒级离线核验本页全�
 - **Strict provenance & leakage boundaries:** Synthetic ground-truth labels are read *only after* predictions to compute post-hoc metrics on synthetic datasets. External CSV uploads are stripped of label columns, forced to `is_synthetic=False`, and **never silently fall back to synthetic data** if validation fails. Evaluation metrics are reported as missing (`NaN`), never fabricated as zero, when ground truth is unavailable.
 - **Reproducible engineering:** One-command startup scripts for Windows/macOS/Linux, Docker configuration, CLI data generator with SHA-256 metadata, unit and headless UI tests (`AppTest`), clean-room boundary tests, and GitHub Actions CI.
 
-> All benchmark numbers in this repository are computed on **synthetic demo data** and do **not** represent field performance. MIT licensed (placeholder copyright holder can be updated before publishing).
+> All benchmark numbers in this repository are computed on **synthetic demo data** and do **not** represent field performance. MIT licensed.
 
 ---
 
@@ -299,7 +299,7 @@ GitHub Actions 工作流（`.github/workflows/ci.yml`）在 Python 3.11 / 3.12 �
 
 ---
 
-## 7. 部署到 Streamlit Community Cloud（开源后可选）
+## 7. 部署到 Streamlit Community Cloud（已开源）
 
 本仓库代码本身不主动发起任何网络请求，也不依赖任何 Secrets，因此可直接部署到 Streamlit Community Cloud 做公开演示：
 
