@@ -6,24 +6,6 @@
 
 ---
 
-## [0.2.0] - 2026-12-26
-
-完善开源工程可复现性：新增可复算基准快照、中文静态结果图、多表导出与离线 HTML 报告，核心与界面保持分离。
-
-### Added
-
-- 新增 `greenhouse_lens/benchmark.py` 与 `scripts/export_readme_figures.py`：统一计算三预设 KPI/守恒、异常检测、Ridge 归因与反事实推演，导出 4 张中文静态图（`docs/images/*.png`）、`docs/benchmark_results.json` 与 `docs/benchmarks.md`；`--check` 支持秒级离线核验 README 数字与图件一致性（纳入 CI 与单元测试）。
-- 新增 `greenhouse_lens/plots.py`：自动选择系统中文字体（Windows 微软雅黑 / Linux Noto Sans CJK 等）的 Matplotlib 静态图；外部数据无分项电表时自动降级为日电量柱状图，无注入真值时自动切换为各方法标记小时数而非编造 P/R/F1。
-- 新增 `greenhouse_lens/reporting.py` 与 `greenhouse_lens/export_service.py`：多工作表 Excel 导出（防公式注入、非法表名清洗去重、冻结首行、不含合成事后标签列）、逐时检测明细 CSV、自包含离线 HTML 报告（内嵌 base64 图，HTML 转义防 XSS，无时钟时间戳保证同输入字节一致）。
-- UI `05 情景推演与数据` 下载中心新增多表 Excel、逐时检测明细 CSV、勾选按需生成的自包含 HTML 报告；支持样本 <96 h 无归因或外部无真值时正常导出。
-- 新增 `examples/quickstart_energy_attribution.py` 与 `examples/anomaly_detection_and_alerts.py`：全部导出仅写系统临时目录并在退出时自动清理，不在仓库遗留任何 CSV/XLSX。
-- 新增测试 `tests/test_export_and_handcheck.py` 与 `tests/test_readme_consistency.py`：手算对账、导出安全与回读、CJK 缺字告警检查、公开函数 docstring 检查、examples 子进程实跑与 UI 导出 AppTest。
-
-### Changed
-
-- 版本号升级至 `0.2.0`（`pyproject.toml` 与 `greenhouse_lens/config.py` 同步）；新增依赖 `matplotlib>=3.8,<4`、`openpyxl>=3.1,<4`。
-- `Dockerfile` 与 GitHub Actions CI 安装 `fonts-noto-cjk`，保证 Linux 容器/CI 中静态图中文标签不缺字；CI 增加 `python scripts/export_readme_figures.py --check`。
-
 ## [0.1.0] - 2026-12-25
 
 首个开源净室演示基线版本。
