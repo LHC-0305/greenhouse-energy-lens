@@ -207,16 +207,16 @@ python scripts/generate_data.py --dictionary-only --dictionary-out docs/data_dic
 > **数据口径与演示占比说明**：主基准负荷 100% 为合成演示负荷（非田间实测温室电耗）；另有沈阳专题案例使用 100% 真实公开 ERA5 再分析气象（13,176 小时缓存）驱动演示物理负荷模型——气象真实与负荷演示分开标注，绝不混称实测。
 > **核验状态说明**：`已复核` 表示于 2026-12-29 在线打开官方来源页核对过原文文号、数值或许可条款；`演示参数` 表示模型人为设定的演示假设（非外部实测事实）；`待核验` 表示外部线索尚未核到官方原页原文，强制不进入基准模型。
 
-| 名称 | 指标 / 口径与数值 | 版本 / 时点 | 许可与使用限制 | 核验状态 | 进基准模型 | 来源链接 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 沈阳采暖季真实 ERA5 再分析气象缓存（2022–2024） | Open-Meteo Historical Archive API（ERA5/ERA5-Land）逐时温度缓存，占该专题气象输入 100%；负荷仍为演示物理模型（13176 小时（2022-10-15T00:00 至 2024-04-15T23:00 本地时间）） | 2022-10-15 至 2024-04-15（本地抓取缓存于 2026-12-27） | 气象数据 CC BY 4.0，须署名 Weather data by Open-Meteo.com；Open-Meteo 免费 API 服务限非商业用途 | 已复核 | 是 | [原页](https://open-meteo.com/en/docs/historical-weather-api) |
-| 默认主基准合成温室能耗与异常扰动数据 | 主看板与默认基准用的温室合成负荷、设备扰动与标签（100 % 合成负荷占比（非田间实测）） | v0.1.0 默认演示配置 | MIT License（合成演示数据，禁止当实测温室能耗引用） | 演示参数 | 是 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) |
-| Open-Meteo 数据许可与免费 API 服务条款边界 | API 返回数据按 CC BY 4.0 授权；免费 API 服务仅允许非商业用途（日调用 <10,000 次）（CC BY 4.0 许可标识） | 2026-12-29 在线复核现行条款页 | 数据 CC BY 4.0；免费 API 服务非商业限制（商业调用须订阅付费 API 套餐） | 已复核 | 否 | [原页](https://open-meteo.com/en/terms) |
-| 全国碳市场 CEA 收盘价（外部市场参考） | 上海环交所全国碳排放权交易综合价格时点收盘（仅外部参考，不进温室模型默认碳成本）（91.29 元/吨（收盘）） | 2026-12-28 15:00 时点（开盘90.00、最高91.70、最低89.99） | 交易所公开行情（引用须标明时点，禁止当固定价或实时价） | 已复核 | 否 | [原页](https://www.cneeex.com/zhhq/quotshown.html) |
-| 荷兰温室园艺能源监测年报（国际对标参考） | 《Energemonitor van de Nederlandse glastuinbouw 2025》（报告号 2026-099）（2026-099 报告编号） | 2025 统计年度（2026 年 11 月出版） | 机构公开研究报告（引用须署名；图表再分发遵原报告版权条款） | 已复核 | 否 | [原页](https://edepot.wur.nl/726097) |
-| ERA5-Land CDS 直接下载与 Climate.OneBuilding TMYx 许可细则 | 外部补充气候数据源（CDS 动态页面许可正文未提取到，TMYx 依各提供机构条款） | 持续更新数据集（具体版本下载时确定） | CDS 许可条款需在下载页面人工确认；TMYx 站点含 NOAA ISD 等多机构来源条款 | 待核验 | 否 | [原页](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) |
-| 能耗分解加法桥手算对账例（冬季后 20% 留出时段） | 参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh（38.857 kWh（手算桥末端值）） | v0.1.0 | MIT License（模型手算对账例） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) |
-| 负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正 | 注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%（-0.32 %（气象归一化节能率，朴素法虚报 +22.65%）） | v0.1.0 当前冻结基准 | MIT License（压力测试实跑结果） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) |
+| 名称 | 指标 / 口径与数值 | 版本 / 时点 | 许可与使用限制 | 核验状态 | 进基准模型 | 来源链接 | 下载方式 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 沈阳采暖季真实 ERA5 再分析气象缓存（2022–2024） | Open-Meteo Historical Archive API（ERA5/ERA5-Land）逐时温度缓存，占该专题气象输入 100%；负荷仍为演示物理模型（13176 小时（2022-10-15T00:00 至 2024-04-15T23:00 本地时间）） | 2022-10-15 至 2024-04-15（本地抓取缓存于 2026-12-27） | 气象数据 CC BY 4.0，须署名 Weather data by Open-Meteo.com；Open-Meteo 免费 API 服务限非商业用途 | 已复核 | 是 | [原页](https://open-meteo.com/en/docs/historical-weather-api) | 运行 python scripts/export_open_meteo_case.py --check 复算（或 --help 查看重新拉取参数） |
+| 默认主基准合成温室能耗与异常扰动数据 | 主看板与默认基准用的温室合成负荷、设备扰动与标签（100 % 合成负荷占比（非田间实测）） | v0.1.0 默认演示配置 | MIT License（合成演示数据，禁止当实测温室能耗引用） | 演示参数 | 是 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 运行 python scripts/generate_data.py 自定义天数生成 |
+| Open-Meteo 数据许可与免费 API 服务条款边界 | API 返回数据按 CC BY 4.0 授权；免费 API 服务仅允许非商业用途（日调用 <10,000 次）（CC BY 4.0 许可标识） | 2026-12-29 在线复核现行条款页 | 数据 CC BY 4.0；免费 API 服务非商业限制（商业调用须订阅付费 API 套餐） | 已复核 | 否 | [原页](https://open-meteo.com/en/terms) | 网页阅读条款原文 |
+| 全国碳市场 CEA 收盘价（外部市场参考） | 上海环交所全国碳排放权交易综合价格时点收盘（仅外部参考，不进温室模型默认碳成本）（91.29 元/吨（收盘）） | 2026-12-28 15:00 时点（开盘90.00、最高91.70、最低89.99） | 交易所公开行情（引用须标明时点，禁止当固定价或实时价） | 已复核 | 否 | [原页](https://www.cneeex.com/zhhq/quotshown.html) | 人工访问官方行情页查看最新值 |
+| 荷兰温室园艺能源监测年报（国际对标参考） | 《Energemonitor van de Nederlandse glastuinbouw 2025》（报告号 2026-099）（2026-099 报告编号） | 2025 统计年度（2026 年 11 月出版） | 机构公开研究报告（引用须署名；图表再分发遵原报告版权条款） | 已复核 | 否 | [原页](https://edepot.wur.nl/726097) | 从 edepot.wur.nl/726097 官方页面下载 PDF 核对页码 |
+| ERA5-Land CDS 直接下载与 Climate.OneBuilding TMYx 许可细则 | 外部补充气候数据源（CDS 动态页面许可正文未提取到，TMYx 依各提供机构条款） | 持续更新数据集（具体版本下载时确定） | CDS 许可条款需在下载页面人工确认；TMYx 站点含 NOAA ISD 等多机构来源条款 | 待核验 | 否 | [原页](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) | 需注册 CDS 账号并确认条款后下载；本仓不分发 |
+| 能耗分解加法桥手算对账例（冬季后 20% 留出时段） | 参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh（38.857 kWh（手算桥末端值）） | v0.1.0 | MIT License（模型手算对账例） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 核对 README 手算核对段落与单元测试闭合断言 |
+| 负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正 | 注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%（-0.32 %（气象归一化节能率，朴素法虚报 +22.65%）） | v0.1.0 当前冻结基准 | MIT License（压力测试实跑结果） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 运行 python3 scripts/export_weather_normalization.py --check 复核 |
 <!-- END:DATA_SOURCE_TABLE -->
 
 ## 5. 可复现基准（合成数据实测输出）
