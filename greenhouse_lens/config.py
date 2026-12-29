@@ -4,7 +4,7 @@ from __future__ import annotations
 
 APP_NAME = "Greenhouse Energy Lens"
 APP_NAME_ZH = "温室能耗归因与异常预警平台"
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.1.0"
 
 SYNTHETIC_BADGE = "合成演示数据 · 非实测"
 EXTERNAL_BADGE = "外部 CSV · 来源由导入者声明"

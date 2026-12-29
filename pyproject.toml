@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "greenhouse-energy-lens"
-version = "0.2.0"
+version = "0.1.0"
 description = "Clean-room open-source demo platform for greenhouse energy attribution and anomaly alerting."
 readme = "README.md"
 requires-python = ">=3.11"
