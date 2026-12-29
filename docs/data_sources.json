@@ -100,6 +100,47 @@
       "verification_status": "待核验",
       "used_in_model": false,
       "evidence_note": "本次 web_fetch 打开 CDS 数据集页仅返回动态标题未提取许可正文，TMYx 首页未给出统一单一许可证文本；按红线标待核验、不进入基准模型（本仓真实气象统一使用已核 CC BY 4.0 的 Open-Meteo 分发源）。"
+    },
+    {
+      "id": "hand_bridge_additive_example",
+      "name": "能耗分解加法桥手算对账例（冬季后 20% 留出时段）",
+      "metric_or_scope": "参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh",
+      "value": 38.857,
+      "unit": "kWh（手算桥末端值）",
+      "source_org": "greenhouse 气象归一化加法桥（README 手算核对原文）",
+      "url": "https://github.com/LHC-0305/greenhouse-energy-lens",
+      "version_or_date": "v0.1.0",
+      "license": "MIT License（模型手算对账例）",
+      "download_method": "核对 README 手算核对段落与单元测试闭合断言",
+      "verification_status": "演示参数",
+      "used_in_model": false,
+      "evidence_note": "手算：29.087 + 9.762 = 38.849；38.849 + 0.008 = 38.857，桥接显式保留未解释残差行而不隐去，闭合残差在内部未舍入浮点下 < 1e-9。（本条目为模型演示算例与边界说明。）",
+      "model_values": {
+        "ref_mean": 29.087,
+        "weather_effect": 9.762,
+        "pred_mean": 38.849,
+        "unexplained": 0.008,
+        "actual_mean": 38.857
+      }
+    },
+    {
+      "id": "negative_warm_winter_placebo_stress",
+      "name": "负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正",
+      "metric_or_scope": "注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%",
+      "value": -0.32,
+      "unit": "%（气象归一化节能率，朴素法虚报 +22.65%）",
+      "source_org": "docs/weather_normalization_results.json 的 check_strings 真实快照",
+      "url": "https://github.com/LHC-0305/greenhouse-energy-lens",
+      "version_or_date": "v0.1.0 当前冻结基准",
+      "license": "MIT License（压力测试实跑结果）",
+      "download_method": "运行 python3 scripts/export_weather_normalization.py --check 复核",
+      "verification_status": "演示参数",
+      "used_in_model": false,
+      "evidence_note": "直接取自 weather_normalization_results.json 的 check_strings 原文：‘暖冬无节能压力测试（注入 η=0.0%）：朴素节能率虚报 22.65%，气象归一化节能率回落至 -0.32%’；归一化估计值略为负值说明方法在无节能情景下不虚增节能收益，属方法有效性的负向对照证据。（本条目为模型演示算例与边界说明。）",
+      "model_values": {
+        "naive_pct": 22.65,
+        "weather_norm_pct": -0.32
+      }
     }
   ]
 }

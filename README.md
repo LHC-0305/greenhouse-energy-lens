@@ -215,6 +215,8 @@ python scripts/generate_data.py --dictionary-only --dictionary-out docs/data_dic
 | 全国碳市场 CEA 收盘价（外部市场参考） | 上海环交所全国碳排放权交易综合价格时点收盘（仅外部参考，不进温室模型默认碳成本）（91.29 元/吨（收盘）） | 2026-12-28 15:00 时点（开盘90.00、最高91.70、最低89.99） | 交易所公开行情（引用须标明时点，禁止当固定价或实时价） | 已复核 | 否 | [原页](https://www.cneeex.com/zhhq/quotshown.html) |
 | 荷兰温室园艺能源监测年报（国际对标参考） | 《Energemonitor van de Nederlandse glastuinbouw 2025》（报告号 2026-099）（2026-099 报告编号） | 2025 统计年度（2026 年 11 月出版） | 机构公开研究报告（引用须署名；图表再分发遵原报告版权条款） | 已复核 | 否 | [原页](https://edepot.wur.nl/726097) |
 | ERA5-Land CDS 直接下载与 Climate.OneBuilding TMYx 许可细则 | 外部补充气候数据源（CDS 动态页面许可正文未提取到，TMYx 依各提供机构条款） | 持续更新数据集（具体版本下载时确定） | CDS 许可条款需在下载页面人工确认；TMYx 站点含 NOAA ISD 等多机构来源条款 | 待核验 | 否 | [原页](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) |
+| 能耗分解加法桥手算对账例（冬季后 20% 留出时段） | 参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh（38.857 kWh（手算桥末端值）） | v0.1.0 | MIT License（模型手算对账例） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) |
+| 负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正 | 注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%（-0.32 %（气象归一化节能率，朴素法虚报 +22.65%）） | v0.1.0 当前冻结基准 | MIT License（压力测试实跑结果） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) |
 <!-- END:DATA_SOURCE_TABLE -->
 
 ## 5. 可复现基准（合成数据实测输出）

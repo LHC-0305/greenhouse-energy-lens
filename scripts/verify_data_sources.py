@@ -150,6 +150,23 @@ def repo_extra_checks(data: dict) -> None:
     assert by_id["wur_nl_2025_monitor"]["used_in_model"] is False
     assert by_id["cea_spot_2026_12_28_gh"]["used_in_model"] is False
 
+    # BEGIN extra handcheck hook
+    import sys as _sys
+
+    if str(ROOT) not in _sys.path:
+        _sys.path.insert(0, str(ROOT))
+    import json as _json
+
+    _mv = {s["id"]: s for s in data["sources"]}["hand_bridge_additive_example"]["model_values"]
+    assert abs((_mv["ref_mean"] + _mv["weather_effect"]) - _mv["pred_mean"]) < 1e-12
+    assert abs((_mv["pred_mean"] + _mv["unexplained"]) - _mv["actual_mean"]) < 1e-12
+    assert "29.087" in (ROOT / "README.md").read_text(encoding="utf-8")
+    _wn = _json.loads(
+        (ROOT / "docs" / "weather_normalization_results.json").read_text(encoding="utf-8")
+    )
+    assert any(("22.65%" in s and "-0.32%" in s) for s in _wn["check_strings"])
+    # END extra handcheck hook
+
 
 def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) -> str:
     """若 README 已有标记块则原地替换；否则插入指定 H2 小节末尾（幂等）。"""
