@@ -1,8 +1,8 @@
-"""导出第二轮深度强化（DML 因果去偏 + 在线保形/CUSUM 持续漂移诊断）结果图、JSON 与 README 章节。
+"""导出因果去偏深化深度强化（DML 因果去偏 + 在线保形/CUSUM 持续漂移诊断）结果图、JSON 与 README 章节。
 
 Usage:
-  python scripts/export_round2_deepening.py           # 实算 DML Monte Carlo 与漂移基准，写 PNG/JSON/README
-  python scripts/export_round2_deepening.py --check   # 纯标准库秒级离线一致性核验（不训练模型、不改文件）
+  python scripts/export_causal_dml_deepening.py           # 实算 DML Monte Carlo 与漂移基准，写 PNG/JSON/README
+  python scripts/export_causal_dml_deepening.py --check   # 纯标准库秒级离线一致性核验（不训练模型、不改文件）
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-JSON_PATH = ROOT / "docs" / "round2_results.json"
+JSON_PATH = ROOT / "docs" / "causal_dml_deepening_results.json"
 README_PATH = ROOT / "README.md"
 IMG_DIR = ROOT / "docs" / "images"
 PNG1 = "05_dml_monte_carlo_bias_and_placebo.png"
 PNG2 = "06_online_conformal_vs_cusum_drift.png"
-SEC_START = "<!-- ROUND2_SECTION_START -->"
-SEC_END = "<!-- ROUND2_SECTION_END -->"
+SEC_START = "<!-- CAUSAL_DML_SECTION_START -->"
+SEC_END = "<!-- CAUSAL_DML_SECTION_END -->"
 
 FORBIDDEN_FRAGMENTS = ("23" + ".08", "sa" + "sr", "温室能耗" + "哨兵")
 
@@ -78,7 +78,7 @@ def render_section_md(
     drift_rows: list[dict],
     frontier_rows: list[dict],
 ) -> str:
-    """由实算结果字典生成 README ROUND2 标记区块正文（纯字符串模板，避免未定义 f-string 占位）。"""
+    """由实算结果字典生成 README CAUSAL_DML 标记区块正文（纯字符串模板，避免未定义 f-string 占位）。"""
     s_d = summary_dml
     s_s = summary_drift
     est_md_lines = [
@@ -151,7 +151,7 @@ def render_section_md(
 
 - **符号反转的混杂故事**：朴素一元 OLS 的 MC 平均估计为 **`{_fmt(s_d["naive_mc_mean_theta"])}`**，不仅偏离真值 `{s_d["theta_true"]:.2f}`，而且**符号反了**（把“天气暖→少采暖→能耗低”的共因效应错当成“多开通风→省电”的因果效应），其 95% CI 覆盖真值比例为 `{float(s_d["naive_ci_coverage"]) * 100:.1f}%`。
 - **非线性遗漏与样本外泛化**：线性控制 OLS（`Y ~ T + 线性X`）把 MC 平均拉回 `+{_fmt(s_d["linear_mc_mean_theta"])}`，但非线性 `g(X)` 未被线性项完全吸收，仍残留系统性正偏差 **`{_fmt(s_d["linear_mc_bias"], signed=True)}`**（`MC_RMSE = {_fmt(s_d["linear_mc_rmse"])}`）。
-- **DML 实测提升（非编造、来自 `docs/round2_results.json`）**：DML 的 MC 平均 `θ` 为 **`{_fmt(s_d["dml_mc_mean_theta"])}`**，MC 偏差仅 **`{_fmt(s_d["dml_mc_bias"], signed=True)}`**，较线性 OLS 绝对偏差降低 **`{_fmt_pct(s_d["dml_abs_bias_reduction_vs_linear_pct"])}`**、较朴素 OLS 降低 **`{_fmt_pct(s_d["dml_abs_bias_reduction_vs_naive_pct"])}`**；RMSE 较线性 OLS 下降 **`{_fmt_pct(s_d["dml_rmse_reduction_vs_linear_pct"])}`**、较朴素 OLS 下降 **`{_fmt_pct(s_d["dml_rmse_reduction_vs_naive_pct"])}`**。重叠度核验：气象混淆对处理变量的折外解释度 `R²(T|X)` 平均为 `{float(s_d["mean_t_oof_r2_explained_by_weather"]):.4f}`，处理后残差标准差 `t_res_std` 平均 `{float(s_d["mean_overlap_t_res_std"]):.2f}` 个百分点（残差变异非零但有限——这也是 DML 仍保留 `≈0.04` 量级经验 SD 的原因）。
+- **DML 实测提升（非编造、来自 `docs/causal_dml_deepening_results.json`）**：DML 的 MC 平均 `θ` 为 **`{_fmt(s_d["dml_mc_mean_theta"])}`**，MC 偏差仅 **`{_fmt(s_d["dml_mc_bias"], signed=True)}`**，较线性 OLS 绝对偏差降低 **`{_fmt_pct(s_d["dml_abs_bias_reduction_vs_linear_pct"])}`**、较朴素 OLS 降低 **`{_fmt_pct(s_d["dml_abs_bias_reduction_vs_naive_pct"])}`**；RMSE 较线性 OLS 下降 **`{_fmt_pct(s_d["dml_rmse_reduction_vs_linear_pct"])}`**、较朴素 OLS 下降 **`{_fmt_pct(s_d["dml_rmse_reduction_vs_naive_pct"])}`**。重叠度核验：气象混淆对处理变量的折外解释度 `R²(T|X)` 平均为 `{float(s_d["mean_t_oof_r2_explained_by_weather"]):.4f}`，处理后残差标准差 `t_res_std` 平均 `{float(s_d["mean_overlap_t_res_std"]):.2f}` 个百分点（残差变异非零但有限——这也是 DML 仍保留 `≈0.04` 量级经验 SD 的原因）。
 - **诚实局限**：`R={int(s_d["n_replications"])}` 下线性 OLS 与 DML 的 95% CI 经验覆盖率均为 `{float(s_d["dml_ci_coverage"]) * 100:.0f}%`，略偏保守（L=24 的 Bartlett HAC 标准误均值 `{float(est_rows[2]["平均HAC标准误"]):.4f}` 大于跨种子经验 SD `{float(est_rows[2]["跨种子经验SD"]):.4f}`）。
 
 ![DML Monte Carlo 偏差与安慰剂](docs/images/{PNG1})
@@ -200,16 +200,16 @@ def render_section_md(
 ### 11.4 复现命令
 
 ```bash
-python scripts/export_round2_deepening.py           # 完整重算 DML Monte Carlo + 漂移基准并刷新本节与 PNG（约 40–60 秒）
-python scripts/export_round2_deepening.py --check   # 纯标准库离线核验 JSON / README / PNG / 内部恒等式（<1 秒）
+python scripts/export_causal_dml_deepening.py           # 完整重算 DML Monte Carlo + 漂移基准并刷新本节与 PNG（约 40–60 秒）
+python scripts/export_causal_dml_deepening.py --check   # 纯标准库离线核验 JSON / README / PNG / 内部恒等式（<1 秒）
 ```
 
-核心代码位于 `greenhouse_lens/analytics/causal_drift.py`（不依赖 streamlit/scipy，仅用 numpy/pandas/scikit-learn/threadpoolctl/标准库），单元与性质测试位于 `tests/test_round2_causal_drift.py`。
+核心代码位于 `greenhouse_lens/analytics/causal_drift.py`（不依赖 streamlit/scipy，仅用 numpy/pandas/scikit-learn/threadpoolctl/标准库），单元与性质测试位于 `tests/test_causal_dml_causal_drift.py`。
 """
 
 
 def _replace_readme_section(readme_text: str, section_body: str) -> str:
-    """幂等替换 README 中 ROUND2 标记区块；若不存在则追加到文末。"""
+    """幂等替换 README 中 CAUSAL_DML 标记区块；若不存在则追加到文末。"""
     block = f"{SEC_START}\n{section_body.rstrip()}\n{SEC_END}"
     if SEC_START in readme_text and SEC_END in readme_text:
         pre = readme_text.split(SEC_START)[0].rstrip()
@@ -222,7 +222,7 @@ def check_existing() -> list[str]:
     """纯标准库离线核验：JSON 内部恒等式、README 标记区块与 check_strings 逐字一致、PNG 文件存在且非空。"""
     problems: list[str] = []
     if not JSON_PATH.exists():
-        return [f"缺少 {JSON_PATH.name}，请先运行 python scripts/export_round2_deepening.py"]
+        return [f"缺少 {JSON_PATH.name}，请先运行 python scripts/export_causal_dml_deepening.py"]
     doc = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     readme = README_PATH.read_text(encoding="utf-8")
 
@@ -234,12 +234,14 @@ def check_existing() -> list[str]:
             problems.append(f"README 未引用结果图：{rel}")
 
     if readme.count(SEC_START) != 1 or readme.count(SEC_END) != 1:
-        problems.append("README ROUND2 标记不唯一或缺失")
+        problems.append("README CAUSAL_DML 标记不唯一或缺失")
     else:
         live_block = readme.split(SEC_START, 1)[1].split(SEC_END, 1)[0].strip()
         expected_block = str(doc["section_md"]).strip()
         if live_block != expected_block:
-            problems.append("README ROUND2 区块与 docs/round2_results.json 中 section_md 不一致")
+            problems.append(
+                "README CAUSAL_DML 区块与 docs/causal_dml_deepening_results.json 中 section_md 不一致"
+            )
 
     for s in doc.get("check_strings", []):
         if s not in readme:
@@ -308,7 +310,7 @@ def check_existing() -> list[str]:
 
 
 def export() -> None:
-    """完整运行核心基准、绘制两张中文 PNG、写入 JSON 与 README ROUND2 区块。"""
+    """完整运行核心基准、绘制两张中文 PNG、写入 JSON 与 README CAUSAL_DML 区块。"""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -573,13 +575,13 @@ def export() -> None:
     if probs:
         raise RuntimeError(f"导出后离线自检未通过：{probs}")
     print(
-        f"[OK] 已生成 {PNG1}、{PNG2}、docs/round2_results.json 并更新 README ROUND2 区块（check_strings {len(check_strings)} 项全部通过）。"
+        f"[OK] 已生成 {PNG1}、{PNG2}、docs/causal_dml_deepening_results.json 并更新 README CAUSAL_DML 区块（check_strings {len(check_strings)} 项全部通过）。"
     )
 
 
 def main() -> int:
     """命令行入口。"""
-    parser = argparse.ArgumentParser(description="导出/核验第二轮因果与漂移强化结果")
+    parser = argparse.ArgumentParser(description="导出/核验因果去偏深化因果与漂移强化结果")
     parser.add_argument(
         "--check", action="store_true", help="只做纯标准库离线一致性核验，不重训模型"
     )
@@ -587,11 +589,11 @@ def main() -> int:
     if args.check:
         problems = check_existing()
         if problems:
-            print("[FAIL] 第二轮离线一致性检查未通过：")
+            print("[FAIL] 因果去偏深化离线一致性检查未通过：")
             for p in problems:
                 print(f"  - {p}")
             return 1
-        print("[OK] 第二轮离线一致性检查通过（纯标准库，无重训、无文件写入）。")
+        print("[OK] 因果去偏深化离线一致性检查通过（纯标准库，无重训、无文件写入）。")
         return 0
     export()
     return 0

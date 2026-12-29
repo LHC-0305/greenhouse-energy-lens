@@ -1,4 +1,4 @@
-"""Round-4 新增测试：P3 真实公开气象实证与规则原因向量化的正确性。"""
+"""meteo_perf 新增测试：P3 真实公开气象实证与规则原因向量化的正确性。"""
 
 from __future__ import annotations
 

@@ -26,12 +26,12 @@ from greenhouse_lens.ui.common import (
 from greenhouse_lens.ui.context import AppContext
 
 ROOT = Path(__file__).resolve().parents[3]
-SNAPSHOT_JSON = ROOT / "docs" / "round2_results.json"
+SNAPSHOT_JSON = ROOT / "docs" / "causal_dml_deepening_results.json"
 
 
 @st.cache_data(show_spinner=False)
 def _load_committed_snapshot(path_str: str, mtime_ns: int) -> dict[str, Any]:
-    """读取仓库提交态 docs/round2_results.json（与 README 第 11 节完全同源），mtime 变化时自动失效缓存。"""
+    """读取仓库提交态 docs/causal_dml_deepening_results.json（与 README 第 11 节完全同源），mtime 变化时自动失效缓存。"""
     _ = mtime_ns
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
 
@@ -330,7 +330,7 @@ def render(ctx: AppContext) -> None:
     if use_snapshot:
         mtime_ns = SNAPSHOT_JSON.stat().st_mtime_ns
         dml_b = _snapshot_dml_bundle(_load_committed_snapshot(str(SNAPSHOT_JSON), mtime_ns))
-        dml_source_label = "仓库提交态实测快照 docs/round2_results.json（与 README 第 11 节同源；调整参数即触发实时重算）"
+        dml_source_label = "仓库提交态实测快照 docs/causal_dml_deepening_results.json（与 README 第 11 节同源；调整参数即触发实时重算）"
     else:
         with st.spinner("正在按新参数实时运行 DML 阻塞交叉拟合 Monte Carlo（约 5–30 秒）…"):
             dml_b = _run_live_dml_cached(
@@ -479,7 +479,7 @@ def render(ctx: AppContext) -> None:
                     "CUSUM参数前沿": dr_b["frontier_table"],
                 }
             ),
-            file_name="causal_and_drift_round2_results.xlsx",
+            file_name="causal_and_drift_causal_dml_deepening_results.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             key="cd_dl_excel",
         )

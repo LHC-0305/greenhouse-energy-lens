@@ -148,6 +148,725 @@
         "weather_norm_pct": -0.32
       },
       "is_point_in_time": false
+    },
+    {
+      "id": "gh_std_load_struct_group",
+      "name": "温室结构荷载与结构设计国标边界（GB/T 51183-2016 / GB/T 51424-2022）",
+      "metric_or_scope": "1.1：GB/T 51183-2016 农业温室结构荷载规范，设计基准期 30 年、雪荷载基准期 50 年推算 10/15/20 年；1.2：GB/T 51424-2022 农业温室结构设计标准，无能耗限值",
+      "value": "GB/T 51183-2016（2017-04-01实施）结构设计基准期30年、雪荷载基准期50年；GB/T 51424-2022（2022-05-01实施）规定轻钢塑料大棚/日光/连栋主体+玻璃围护结构类型划分；均属结构荷载与几何分类边界，不含采暖能耗限值",
+      "unit": "边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB/T 51183-2016（2017-04-01实施）结构设计基准期30年、雪荷载基准期50年；GB/T 51424-2022（2022-05-01实施）规定轻钢塑料大棚/日光/连栋主体+玻璃围护结构类型划分；均属结构荷载与几何分类边界，不含采暖能耗限值。覆盖原始温室能耗基准清单编号：1.1, 1.2。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.1",
+          "1.2"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_abolished_std_blacklist",
+      "name": "已废止温室标准防误引黑名单（仅记录标准号与废止状态，严禁引用旧参数）",
+      "metric_or_scope": "1.3：GB/T 18622-2002 / 18621-2002 已废止；1.14：DB21/T 1975-2012 辽沈Ⅰ型已废止",
+      "value": "GB/T 18622-2002 已于2017-12-15废止（2017年第31号公告）、GB/T 18621-2002 废止状态多源一致（具体废止日期未逐项核原文）、DB21/T 1975-2012《辽沈Ⅰ型日光温室》已作废（替代标准未检出，2019年曾立项修订合并）",
+      "unit": "标准号",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB/T 18622-2002 已于2017-12-15废止（2017年第31号公告）、GB/T 18621-2002 废止状态多源一致（具体废止日期未逐项核原文）、DB21/T 1975-2012《辽沈Ⅰ型日光温室》已作废（替代标准未检出，2019年曾立项修订合并）。仅作防误引黑名单登记，禁止将任何已废止标准的参数代入模型。覆盖原始温室能耗基准清单编号：1.3, 1.14。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.3",
+          "1.14"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_service_civil_energy_std",
+      "name": "温室建设服务与民用建筑节能规范适用边界（GB/T 43182-2023 / GB 55015-2021）",
+      "metric_or_scope": "1.4：GB/T 43182-2023 温室建设服务规范，无公开数值；1.5：GB 55015-2021 全文强制、未见温室专项",
+      "value": "GB/T 43182-2023（2023-09-07发布实施）为日光/连栋/大棚建设服务规范，无公开热工数值；GB 55015-2021（住建部公告2021年第173号，2022-04-01实施，全文强制）总则1.0.2适用新建/扩建/改建民用建筑及工业建筑，未单列种植温室专项限值",
+      "unit": "边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB/T 43182-2023（2023-09-07发布实施）为日光/连栋/大棚建设服务规范，无公开热工数值；GB 55015-2021（住建部公告2021年第173号，2022-04-01实施，全文强制）总则1.0.2适用新建/扩建/改建民用建筑及工业建筑，未单列种植温室专项限值。覆盖原始温室能耗基准清单编号：1.4, 1.5。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.4",
+          "1.5"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_gb50736_method_stat_period",
+      "name": "GB 50736-2012 供暖室外计算温度方法与气象统计期边界（1971–2000）",
+      "metric_or_scope": "1.6：GB 50736-2012 附录 A 294 台站、不保证 5 天、临界 5℃；4.6：不保证 5 天/临界 5℃/逐时度时法",
+      "value": "GB 50736-2012 第4.1.2/4.1.17条方法已核：供暖室外计算温度按“历年平均不保证5天”与临界温度5℃口径；官方统计期为1971–2000年（部分资料误写为1981–2010年须纠正）；部分原强制性条文已被GB 55015-2021替代衔接；逐时HDH为项目自定义积温方法而非该标准原文",
+      "unit": "方法边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB 50736-2012 第4.1.2/4.1.17条方法已核：供暖室外计算温度按“历年平均不保证5天”与临界温度5℃口径；官方统计期为1971–2000年（部分资料误写为1981–2010年须纠正）；部分原强制性条文已被GB 55015-2021替代衔接；逐时HDH为项目自定义积温方法而非该标准原文。覆盖原始温室能耗基准清单编号：1.6, 4.6。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.6",
+          "4.6"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_gb50176_method_hdd_cdd",
+      "name": "GB 50176-2016 热工设计规范与 HDD18/CDD26 度时数方法边界（含沈阳）",
+      "metric_or_scope": "1.7：GB 50176-2016 HDD18/CDD26、热阻算法；4.3：沈阳 HDD18/CDD26",
+      "value": "GB 50176-2016（2017-04-01实施）：HDD18为历年供暖度日数均值口径；沈阳属严寒C区（1C区），HDD18=3929、CDD26=25（附录A已核）；注：HDD18为建筑供暖度日指标，不直接替代作物温度基温/积温需求HDH",
+      "unit": "℃·d / 方法边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB 50176-2016（2017-04-01实施）：HDD18为历年供暖度日数均值口径；沈阳属严寒C区（1C区），HDD18=3929、CDD26=25（附录A已核）；注：HDD18为建筑供暖度日指标，不直接替代作物温度基温/积温需求HDH。覆盖原始温室能耗基准清单编号：1.7, 4.3。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.7",
+          "4.3"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_agri_design_standards_group",
+      "name": "农业行业标准：日光温室与连栋温室建设/设计标准边界组",
+      "metric_or_scope": "1.9：NY/T 3024-2016 日光温室建设标准；1.10：NY/T 3223-2018 日光温室设计规范；1.11：NY/T 2970-2016 全称待核验",
+      "value": "NY/T 3024-2016《日光温室建设标准》（2016-11-01发布、2017-04-01实施，代替NYJ/T 07-2005，现行，热工限值条款未逐项开正文）；NY/T 3223-2018《日光温室设计规范》（2018-06-01实施，含采暖/卷被/电气章节，采暖负荷公式与K表具体数值未核正文）；NY/T 2970-2016《连栋温室建设标准》（现行，2017-04-01实施，含节能节水章）",
+      "unit": "标准边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://hbba.sacinfo.org.cn/stdList",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：NY/T 3024-2016《日光温室建设标准》（2016-11-01发布、2017-04-01实施，代替NYJ/T 07-2005，现行，热工限值条款未逐项开正文）；NY/T 3223-2018《日光温室设计规范》（2018-06-01实施，含采暖/卷被/电气章节，采暖负荷公式与K表具体数值未核正文）；NY/T 2970-2016《连栋温室建设标准》（现行，2017-04-01实施，含节能节水章）。覆盖原始温室能耗基准清单编号：1.9, 1.10, 1.11。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.9",
+          "1.10",
+          "1.11"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_mech_transparent_std",
+      "name": "JB/T 10594-2006 温室透光覆盖材料/机械行业标准方法边界",
+      "metric_or_scope": "1.12：JB/T 10594 年份待核验",
+      "value": "JB/T 10594-2006（2006-10-11实施），多份现行标准体系目录列为现行；涉及透光、密封与结构性能边界，具体数值表未逐页核正文",
+      "unit": "标准边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://hbba.sacinfo.org.cn/stdList",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：JB/T 10594-2006（2006-10-11实施），多份现行标准体系目录列为现行；涉及透光、密封与结构性能边界，具体数值表未逐页核正文。覆盖原始温室能耗基准清单编号：1.12。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.12"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_db21_local_standards",
+      "name": "辽宁地方标准 DB21/T 4481.1-2026 日光温室宜机化规划与设计边界",
+      "metric_or_scope": "1.15：DB21/T 4481.1-2026 宜机化规划与设计",
+      "value": "地方标准备案系统存在性已核；发布日期备案记录2026-08-30与标准封面2026-08-31不一致（如实并列注记），2026-09-30实施；同系列DB21/T 4481.3发布日期未核",
+      "unit": "标准边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://dbba.sacinfo.org.cn/stdDetail/8621aca133316b4803e823e26812aac9",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：地方标准备案系统存在性已核；发布日期备案记录2026-08-30与标准封面2026-08-31不一致（如实并列注记），2026-09-30实施；同系列DB21/T 4481.3发布日期未核。覆盖原始温室能耗基准清单编号：1.15。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.15"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_quilt_k_benchmark_db11",
+      "name": "保温被传热系数 K≤1.70 与热节省率≥77.3% 北京地标参考线（DB11/T 820-2011）",
+      "metric_or_scope": "1.16：DB11/T 820-2011 保温被 K≤1.70 等；3.1：保温被 K≤1.70（R≥0.588）；3.2：热节省率≥77.3% / 保温率≥65%",
+      "value": "DB11/T 820-2011 原件表1核实（2011-12-01实施）：保温被传热系数K≤1.70 W/(m²·K)（对应热阻R≥0.588 (m²·K)/W）、热节省率≥77.3%（定义为加保温覆盖后传热系数相对降低率）；北京地方标准仅作夜间散热参考线而非东北强制阈值，现行状态未逐项复核；另“保温率≥65%”不在该标表1项且来源未核，本仓不采用",
+      "unit": "W/(m²·K) / %",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://i7.antpedia.com/standard/pdf/1/2211/DB11_T%20820-2011.pdf",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：DB11/T 820-2011 原件表1核实（2011-12-01实施）：保温被传热系数K≤1.70 W/(m²·K)（对应热阻R≥0.588 (m²·K)/W）、热节省率≥77.3%（定义为加保温覆盖后传热系数相对降低率）；北京地方标准仅作夜间散热参考线而非东北强制阈值，现行状态未逐项复核；另“保温率≥65%”不在该标表1项且来源未核，本仓不采用。覆盖原始温室能耗基准清单编号：1.16, 3.1, 3.2。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "1.16",
+          "3.1",
+          "3.2"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_hlj_qs_metering",
+      "name": "供热系统能耗指标计量口径参考（DB23/1270-2019 系统/末端拆分）",
+      "metric_or_scope": "2.4：黑龙江居住建筑 qS 供热系统能耗指标定义",
+      "value": "黑龙江 DB23/1270-2019：qS=q/η1（系统侧指标）、qb=q/(η1·η2)（含锅炉侧），η1=0.92、燃煤锅炉η2=0.75；仅借鉴系统/末端能耗拆分计量口径，严禁作为温室单位面积采暖能耗限额",
+      "unit": "计量公式",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://zfcxjst.hlj.gov.cn/zfcxjst/c114948/202001/31215436/files/%E9%BB%91%E9%BE%99%E6%B1%9F%E7%9C%81%E5%B1%85%E4%BD%8F%E5%BB%BA%E7%AD%91%E8%8A%82%E8%83%BD%E8%AE%BE%E8%AE%A1%E6%A0%87%E5%87%86.pdf",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：黑龙江 DB23/1270-2019：qS=q/η1（系统侧指标）、qb=q/(η1·η2)（含锅炉侧），η1=0.92、燃煤锅炉η2=0.75；仅借鉴系统/末端能耗拆分计量口径，严禁作为温室单位面积采暖能耗限额。覆盖原始温室能耗基准清单编号：2.4。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "2.4"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_facility_area_macro",
+      "name": "全国设施农业宏观规模背景（国家统计局 2025 设施农业面积）",
+      "metric_or_scope": "2.5：2025 全国设施农业 3996 万亩、设施蔬菜≥2 亿吨",
+      "value": "国家统计局官方发布核实：2025年全国设施农业面积约3996万亩（折合≈266.4万公顷）；原包“设施蔬菜产量≥2亿吨”子项未核到统计原表，不列入已核数值，仅作宏观规模背景不拆解单棚能耗",
+      "unit": "万亩 / 万公顷",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://www.stats.gov.cn/sj/zxfb/",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：国家统计局官方发布核实：2025年全国设施农业面积约3996万亩（折合≈266.4万公顷）；原包“设施蔬菜产量≥2亿吨”子项未核到统计原表，不列入已核数值，仅作宏观规模背景不拆解单棚能耗。覆盖原始温室能耗基准清单编号：2.5。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "2.5"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_insulation_material_lambda",
+      "name": "保温材料与围护墙导热系数/传热阻实验室文献对照组",
+      "metric_or_scope": "3.3：发泡聚乙烯 λ=0.033 W/(m·℃)；3.5：静态热箱测试法（新疆农业科学 2025）；3.6：实心砖墙 λ=0.81",
+      "value": "发泡聚乙烯导热系数λ=0.033 W/(m·℃)（《农业工程学报》2015,31(20):186-193，实验室干燥态芯材测试层级，同文附再生棉/喷胶棉约0.11–0.13供对比）；《新疆农业科学》2025（期刊官网PDF已核）静态热箱测试法及样本传热阻0.8–2.7 (m²·℃)/W（新疆地区样本区间，含实验室-现场误差来源）；实心砖墙λ=0.81 W/(m·℃)（DB14/T 571-2010表9等多源一致，工程应用必须叠加外保温层综合计算）",
+      "unit": "W/(m·℃) / (m²·℃)/W",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "http://www.xjnykx.com/cn/article/pdf/preview/10.6048/j.issn.1001-4330.2025.02.020.pdf",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：发泡聚乙烯导热系数λ=0.033 W/(m·℃)（《农业工程学报》2015,31(20):186-193，实验室干燥态芯材测试层级，同文附再生棉/喷胶棉约0.11–0.13供对比）；《新疆农业科学》2025（期刊官网PDF已核）静态热箱测试法及样本传热阻0.8–2.7 (m²·℃)/W（新疆地区样本区间，含实验室-现场误差来源）；实心砖墙λ=0.81 W/(m·℃)（DB14/T 571-2010表9等多源一致，工程应用必须叠加外保温层综合计算）。覆盖原始温室能耗基准清单编号：3.3, 3.5, 3.6。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "3.3",
+          "3.5",
+          "3.6"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_fushun_climate_ref",
+      "name": "抚顺采暖与通风室外计算温度对照（辽中量级参照，不替代沈阳）",
+      "metric_or_scope": "4.1：抚顺采暖计算 -20℃、采暖期均温 -6.3℃、通风计算 -13.5℃",
+      "value": "抚顺市住建局供热专项规划（2021–2035）原文核实三值：采暖室外计算温度-20℃、采暖期室外平均气温-6.3℃、通风室外计算温度-13.5℃；注DB21统计表另有-5.5℃采暖期均温口径差异；仅作辽宁中部城市量级参照",
+      "unit": "℃",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://zjj.fushun.gov.cn/zjw/",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：抚顺市住建局供热专项规划（2021–2035）原文核实三值：采暖室外计算温度-20℃、采暖期室外平均气温-6.3℃、通风室外计算温度-13.5℃；注DB21统计表另有-5.5℃采暖期均温口径差异；仅作辽宁中部城市量级参照。覆盖原始温室能耗基准清单编号：4.1。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "4.1"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_ne_baseline_3cities_gb50176",
+      "name": "东北严寒区长春与哈尔滨 GB 50176-2016 供暖气候参数边界对照",
+      "metric_or_scope": "4.4：长春设计温度/HDD/供暖期/风速；4.5：哈尔滨设计温度/HDD/供暖期/风速",
+      "value": "GB 50176-2016附录A已核：长春 HDD18=4642、CDD26=12、供暖室外计算温度tw=-20.8℃、供暖期Z=165d、采暖期室外平均温度-6.7℃；哈尔滨 HDD18=5032、CDD26=14、tw=-22.4℃、Z=167d、采暖期平均温度-8.5℃（严寒B区/1B区）；风速参数未核，跨站仅作极寒边界对照",
+      "unit": "℃ / ℃·d / d",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：GB 50176-2016附录A已核：长春 HDD18=4642、CDD26=12、供暖室外计算温度tw=-20.8℃、供暖期Z=165d、采暖期室外平均温度-6.7℃；哈尔滨 HDD18=5032、CDD26=14、tw=-22.4℃、Z=167d、采暖期平均温度-8.5℃（严寒B区/1B区）；风速参数未核，跨站仅作极寒边界对照。覆盖原始温室能耗基准清单编号：4.4, 4.5。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "4.4",
+          "4.5"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_climate_period_shift",
+      "name": "气象统计期年代际偏移使用提示（1971–2000 统计基准）",
+      "metric_or_scope": "4.7：气候年代际偏移提示",
+      "value": "气候态年代际偏移方向可作背景参考；原包误写统计期为1981–2010，官方GB 50736-2012统计期为1971–2000，引用跨年归一化前必须先统一统计期；“尚未切换最暖30年”细节未核，不作确定结论",
+      "unit": "方法边界",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：气候态年代际偏移方向可作背景参考；原包误写统计期为1981–2010，官方GB 50736-2012统计期为1971–2000，引用跨年归一化前必须先统一统计期；“尚未切换最暖30年”细节未核，不作确定结论。覆盖原始温室能耗基准清单编号：4.7。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "4.7"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_nl_greenhouse_energy_2024_2025",
+      "name": "荷兰玻璃温室能耗国际对照（Rapport 2025-150 与 2026-099，严格隔离）",
+      "metric_or_scope": "5.1：荷兰 2024 温度校正 0.99 GJ/m²、总耗近 95 PJ；5.2：荷兰 2025 初值：9948ha、可再生 15.3 PJ/16.0%、校正单平 -0.1%、WKK 10.4BkWh、CO₂ 5.3Mton",
+      "value": "WUR Rapport 2025-150 荷兰温室总能源消耗94.8 PJ（同比+2.6%）可由荷兰政府能源监测报告核；0.99 GJ/m²温度校正单耗仅行业媒体转述未WUR原表直核；WUR Rapport 2026-099（DOI 10.18174/726097，2026-11发布，官方库链接 https://edepot.wur.nl/726097 ）存在，9948 ha面积与WKK 10.4 BkWh细节未逐项直核、反推0.96 GJ/m²属粗略毛估；荷兰能源结构/作物/气候差异大，严禁外推套用沈阳",
+      "unit": "PJ / GJ/m²",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://www.rijksoverheid.nl/documenten/2025/11/19/energiemonitor-glastuinbouw-2024-1",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：WUR Rapport 2025-150 荷兰温室总能源消耗94.8 PJ（同比+2.6%）可由荷兰政府能源监测报告核；0.99 GJ/m²温度校正单耗仅行业媒体转述未WUR原表直核；WUR Rapport 2026-099（DOI 10.18174/726097，2026-11发布，官方库链接 https://edepot.wur.nl/726097 ）存在，9948 ha面积与WKK 10.4 BkWh细节未逐项直核、反推0.96 GJ/m²属粗略毛估；荷兰能源结构/作物/气候差异大，严禁外推套用沈阳。覆盖原始温室能耗基准清单编号：5.1, 5.2。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "5.1",
+          "5.2"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_alberta_fuel_radiation",
+      "name": "加拿大阿尔伯塔温室能耗旧版指南区间对照（修正取值与年份口径）",
+      "metric_or_scope": "5.3：阿尔伯塔燃料约 2 GJ/m²、太阳辐射 5–6 GJ/m²",
+      "value": "旧版指南PDF原文区间核实为：燃料能耗2–4 GJ/m²（蔬菜约2、花卉约4 GJ/m²）、太阳辐射4–6 GJ/m²（原包误取下限写2并标成2025新报告年份，实为旧指南上传日期）；仅作高寒地区国际量级对照，禁套沈阳基准",
+      "unit": "GJ/m²",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://agga.ca/wp-content/uploads/2025/11/Energy-savings-technologies-for-Alberta-greenhouses.pdf",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：旧版指南PDF原文区间核实为：燃料能耗2–4 GJ/m²（蔬菜约2、花卉约4 GJ/m²）、太阳辐射4–6 GJ/m²（原包误取下限写2并标成2025新报告年份，实为旧指南上传日期）；仅作高寒地区国际量级对照，禁套沈阳基准。覆盖原始温室能耗基准清单编号：5.3。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "5.3"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_asabe_u_values_ep406",
+      "name": "ASABE EP406.4 温室围护传热系数 U 值与地面供暖参考（国外连栋口径）",
+      "metric_or_scope": "5.4：ASABE 单玻+内幕 U=4.0 W/(m²·℃)；5.5：ASABE 双层 PE+内幕 U=2.5；5.6：ASABE 地面供暖 47–78 W/m²",
+      "value": "ANSI/ASAE EP406.4 JAN2003(R2008) Table 1 原文数值核实：单玻+内幕U=4.0、双层PE薄膜+内幕U=2.5 W/(m²·℃)（现行替代版标准未核）；地面供暖47 W/m²（0.30m管距多孔混凝土条件）原文已核，78 W/m²上限未逐项核；属国外连栋内保温幕条件，非东北日光温室前墙外保温被口径",
+      "unit": "W/(m²·℃) / W/m²",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://asabe.org/Standards",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "公开政策报告/期刊文献数值引用并署名来源（未标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：ANSI/ASAE EP406.4 JAN2003(R2008) Table 1 原文数值核实：单玻+内幕U=4.0、双层PE薄膜+内幕U=2.5 W/(m²·℃)（现行替代版标准未核）；地面供暖47 W/m²（0.30m管距多孔混凝土条件）原文已核，78 W/m²上限未逐项核；属国外连栋内保温幕条件，非东北日光温室前墙外保温被口径。覆盖原始温室能耗基准清单编号：5.4, 5.5, 5.6。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "5.4",
+          "5.5",
+          "5.6"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_era5_cds_datasets_group",
+      "name": "ERA5 再分析气象产品（single levels / monthly / timeseries）CDS 官方元数据对照",
+      "metric_or_scope": "7.1：ERA5 single levels 0.25° 逐时、1940–、延迟约 5 天、CC-BY 4.0、total_evaporation 改名；7.2：ERA5 single-levels timeseries 单点；7.3：ERA5 monthly averaged",
+      "value": "ERA5 single levels：0.25°×0.25°、1940年至今、更新延迟约5天、Copernicus CC BY 4.0许可，DOI 10.24381/cds.adbb2d47；变量名total_evaporation改名提示：CDS产品页标2026-12-14与ECMWF论坛帖2026-12-15日期表述差异（论坛帖称其他目录不受影响，月平均产品改名范围标待核，见 https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on",
+      "unit": "产品元数据",
+      "source_org": "European Centre for Medium-Range Weather Forecasts (ECMWF) / Copernicus Climate Change Service (CDS)",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+      "version_or_date": "ERA5 系列 CDS 现行产品版本（1940年至今数据集）",
+      "license": "Copernicus 开放数据许可（CC BY 4.0，再使用时按官方要求署名）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：ERA5 single levels：0.25°×0.25°、1940年至今、更新延迟约5天、Copernicus CC BY 4.0许可，DOI 10.24381/cds.adbb2d47；变量名total_evaporation改名提示：CDS产品页标2026-12-14与ECMWF论坛帖2026-12-15日期表述差异（论坛帖称其他目录不受影响，月平均产品改名范围标待核，见 https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july2025/13464 ）；ERA5 monthly DOI 10.24381/cds.f17050d7已核；ERA5 single-levels timeseries产品页存在但DOI尾段未全核，仅作产品存在性对照。覆盖原始温室能耗基准清单编号：7.1, 7.2, 7.3。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "7.1",
+          "7.2",
+          "7.3"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_era5_land_and_complete",
+      "name": "ERA5-Land 陆面再分析与 ERA5 Complete 备用产品元数据边界",
+      "metric_or_scope": "7.4：ERA5 Complete N320/137 层；7.5：ERA5-Land hourly 0.1°/9km、4 层土壤 0–289cm、延迟约 3 月；7.6：ERA5-Land timeseries 单点",
+      "value": "ERA5-Land hourly：0.1°（约9km）、4层土壤温湿（0–289cm），DOI 10.24381/cds.e2161bac已核；延迟官方口径修正为：固化月度档滞后约2–3个月、ERA5-Land-T近实时档滞后约5天（原包expver内部标志说法未核不写）；ERA5-Land timeseries产品页（https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview ）存在但DOI尾段未全核；ERA5 Complete N320",
+      "unit": "产品元数据",
+      "source_org": "European Centre for Medium-Range Weather Forecasts (ECMWF) / Copernicus Climate Change Service (CDS)",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview",
+      "version_or_date": "ERA5 系列 CDS 现行产品版本（1940年至今数据集）",
+      "license": "Copernicus 开放数据许可（CC BY 4.0，再使用时按官方要求署名）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：ERA5-Land hourly：0.1°（约9km）、4层土壤温湿（0–289cm），DOI 10.24381/cds.e2161bac已核；延迟官方口径修正为：固化月度档滞后约2–3个月、ERA5-Land-T近实时档滞后约5天（原包expver内部标志说法未核不写）；ERA5-Land timeseries产品页（https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview ）存在但DOI尾段未全核；ERA5 Complete N320/137层垂直分辨率产品仅作逆温溯源备用不常规拉取。覆盖原始温室能耗基准清单编号：7.4, 7.5, 7.6。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [
+          "7.4",
+          "7.5",
+          "7.6"
+        ],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_recommended_k_standards",
+      "name": "推荐性温室节能传热系数 K 值标准边界补正（GB/T 29148-2012 与 NY/T 5001-2025）",
+      "metric_or_scope": "补正“无K值标准表”旧说法：我国已有GB/T 29148-2012《温室节能技术通则》（现行，2013-10-01实施）与NY/T 5001-2025《连栋温室节能设计规范》（农业农村部公告第976号，2025-12-09发布、2026-05-01实施）推荐K值——严寒/寒冷地区周年连栋温室屋面K宜<6.7、严寒地区墙面K宜<1.8、寒冷地区墙面K宜<3.7 W/(m²·℃)（4.3.1条推荐值非强制限额）；资料性附录A/B逐项K表数值未逐页核原文，暂不引用",
+      "value": "补正“无K值标准表”旧说法：我国已有GB/T 29148-2012《温室节能技术通则》（现行，2013-10-01实施）与NY/T 5001-2025《连栋温室节能设计规范》（农业农村部公告第976号，2025-12-09发布、2026-05-01实施）推荐K值——严寒/寒冷地区周年连栋温室屋面K宜<6.7、严寒地区墙面K宜<1.8、寒冷地区墙面K宜<3.7 W/(m²·℃)（4.3.1条推荐值非强制限额）；资料性附录A/B逐项K表数值未逐页核原文，暂不引用",
+      "unit": "W/(m²·℃)",
+      "source_org": "住房和城乡建设部/农业农村部/国家市场监管总局/各期刊及机构官方发布（按各分项标准号与文号对应）",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "标准与公告现行版本以审核核实时点为准（详见各分项实施日期）",
+      "license": "国家/行业标准公开元数据与条款引用（标准正文版权受保护，注明标准号来源，不标开放内容许可）",
+      "download_method": "国家标准全文公开系统/行业标准备案平台/官方机构或期刊官网公开页面查询元数据与公开条款",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "口径与边界核验说明：补正“无K值标准表”旧说法：我国已有GB/T 29148-2012《温室节能技术通则》（现行，2013-10-01实施）与NY/T 5001-2025《连栋温室节能设计规范》（农业农村部公告第976号，2025-12-09发布、2026-05-01实施）推荐K值——严寒/寒冷地区周年连栋温室屋面K宜<6.7、严寒地区墙面K宜<1.8、寒冷地区墙面K宜<3.7 W/(m²·℃)（4.3.1条推荐值非强制限额）；资料性附录A/B逐项K表数值未逐页核原文，暂不引用。覆盖原始温室能耗基准清单编号：审核入仓建议补充推荐K标准项。全部作为边界/对照组登记，used_in_model=False，不修改本仓合成物理负荷模型与异常检测基准。",
+      "is_point_in_time": false,
+      "boundary": "仅作热工边界、方法学口径、历史废止防误引或国际/气象产品量级对照，不进入合成负荷模型计算，不替代本仓F1指标",
+      "model_values": {
+        "covers": [],
+        "source_category": "可用对照边界组",
+        "all_used_in_model_false": true
+      }
+    },
+    {
+      "id": "gh_pend_1_13",
+      "name": "温室能耗待核验留痕 #1.13：JB/T 10297-2001 等加热/术语/电气",
+      "metric_or_scope": "JB/T 10297-2001 等加热/术语/电气",
+      "value": "JB/T 10297-2001 等加热/术语/电气",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "版本过时：10297 现行 2014 版、10296 为 2013 版，10292 未核",
+      "url": "https://hbba.sacinfo.org.cn/stdList",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（按 2014/2013 版重登，2001 版不引）；原始说明：版本过时：10297 现行 2014 版、10296 为 2013 版，10292 未核。版本重定位：现行JB/T 10297为2014版（2014-10-01实施，原包写2001旧版），JB/T 10296为2013版；正文与JB/T 10292未核原文。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "1.13",
+        "gap_summary": "版本过时：10297 现行 2014 版、10296 为 2013 版，10292 未核",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_2_1",
+      "name": "温室能耗待核验留痕 #2.1：东北日光温室年度单位面积采暖能耗基准",
+      "metric_or_scope": "东北日光温室年度单位面积采暖能耗基准",
+      "value": "东北日光温室年度单位面积采暖能耗基准",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "负结论成立，未检出现行标准/权威年报分层数值",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（缺口登记；不得用国外值填）；原始说明：负结论成立，未检出现行标准/权威年报分层数值。。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "2.1",
+        "gap_summary": "负结论成立，未检出现行标准/权威年报分层数值",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_2_2",
+      "name": "温室能耗待核验留痕 #2.2：东北连栋温室年度单位面积采暖能耗基准",
+      "metric_or_scope": "东北连栋温室年度单位面积采暖能耗基准",
+      "value": "东北连栋温室年度单位面积采暖能耗基准",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "同上；但须补 NY/T 5001-2025 推荐 K 值后重述",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（缺口登记）；原始说明：同上；但须补 NY/T 5001-2025 推荐 K 值后重述。东北连栋温室年度单位面积能耗负结论成立，且须结合NY/T 5001-2025推荐K值重述边界（推荐K非强制限额，不能直接当能耗实测基准）。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "2.2",
+        "gap_summary": "同上；但须补 NY/T 5001-2025 推荐 K 值后重述",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_2_3",
+      "name": "温室能耗待核验留痕 #2.3：玻璃温室最大热负荷分布（农业现代化研究 2007 转引农业工程学报 2006）",
+      "metric_or_scope": "玻璃温室最大热负荷分布（农业现代化研究 2007 转引农业工程学报 2006）",
+      "value": "玻璃温室最大热负荷分布（农业现代化研究 2007 转引农业工程学报 2006）",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "论文真实：张亚红等 2007,28(2)；其引 2006,22(2):147-152（包内写 22(4) 有误）；PDF 字体乱码属实，数值不可读；哈尔滨/长春/沈阳为高值区定性结论可核",
+      "url": "https://nyxdhyj.isa.ac.cn/cn/article/pdf/preview/20070230.pdf",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（论文层级，调 CNKI 原文前不引数值）；原始说明：论文真实：张亚红等 2007,28(2)；其引 2006,22(2):147-152（包内写 22(4) 有误）；PDF 字体乱码属实，数值不可读；哈尔滨/长春/沈阳为高值区定性结论可核。。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "2.3",
+        "gap_summary": "论文真实：张亚红等 2007,28(2)；其引 2006,22(2):147-152（包内写 22(4) 有误）；PDF 字体乱码属实，数值不可读；哈尔滨/长春/沈阳为高值区定性结论可核",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_3_4",
+      "name": "温室能耗待核验留痕 #3.4：保温被 K 与风速 v 回归",
+      "metric_or_scope": "保温被 K 与风速 v 回归",
+      "value": "保温被 K 与风速 v 回归",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "论文确有经验式与定性结论（K 随风速升降取决于发射率与 K 大小，非单调），系数未提取；包内「回归」表述简化过度",
+      "url": "https://www.ingentaconnect.com/content/tcsae/tcsae/2015/00000031/00000020/art00026",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（取原文公式前不建 K(v)）；原始说明：论文确有经验式与定性结论（K 随风速升降取决于发射率与 K 大小，非单调），系数未提取；包内「回归」表述简化过度。。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "3.4",
+        "gap_summary": "论文确有经验式与定性结论（K 随风速升降取决于发射率与 K 大小，非单调），系数未提取；包内「回归」表述简化过度",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_3_7",
+      "name": "温室能耗待核验留痕 #3.7：复合北墙总 K",
+      "metric_or_scope": "复合北墙总 K",
+      "value": "复合北墙总 K",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "2016,32(3) 论文存在、整墙总 K 未提取",
+      "url": "http://www.tcsae.org/cn/article/pdf/preview/10.11975/j.issn.1002-6819.2016.03.025.pdf",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（缺口登记）；原始说明：2016,32(3) 论文存在、整墙总 K 未提取。。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "3.7",
+        "gap_summary": "2016,32(3) 论文存在、整墙总 K 未提取",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_3_8",
+      "name": "温室能耗待核验留痕 #3.8：冻/融土 λ=1.67/0.79（JGJ 118-2011）",
+      "metric_or_scope": "冻/融土 λ=1.67/0.79（JGJ 118-2011）",
+      "value": "冻/融土 λ=1.67/0.79（JGJ 118-2011）",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "标准真实（2012-03-01 实施），两数值未在官方原页核到，疑算例参数",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（核含水量/土类条件前不引）；原始说明：标准真实（2012-03-01 实施），两数值未在官方原页核到，疑算例参数。。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "3.8",
+        "gap_summary": "标准真实（2012-03-01 实施），两数值未在官方原页核到，疑算例参数",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_4_2",
+      "name": "温室能耗待核验留痕 #4.2：沈阳供暖室外计算温度/采暖期/极端低温/风速",
+      "metric_or_scope": "沈阳供暖室外计算温度/采暖期/极端低温/风速",
+      "value": "沈阳供暖室外计算温度/采暖期/极端低温/风速",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "部分可补：GB 50176 附录 A tw=-18.1℃、Z=150d、累年最低日均 -26.8℃；GB 50736 口径经 DB21 摘录 -16.9℃；风速/日照未核",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（两口径并列登记，查 GB 50736 附录 A 原表后定版）；原始说明：部分可补：GB 50176 附录 A tw=-18.1℃、Z=150d、累年最低日均 -26.8℃；GB 50736 口径经 DB21 摘录 -16.9℃；风速/日照未核。GB 50736-2012附录A原表及风速日照值未直接开原页核：GB 50176-2016附录A给出tw=-18.1℃、Z=150d、累年最低日均-26.8℃；DB21地方标准摘录给沈阳供暖室外计算温度-16.9℃（统计口径/取值方法差异），两口径并列说明不可混用。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "4.2",
+        "gap_summary": "部分可补：GB 50176 附录 A tw=-18.1℃、Z=150d、累年最低日均 -26.8℃；GB 50736 口径经 DB21 摘录 -16.9℃；风速/日照未核",
+        "used_in_model_forced_false": true
+      }
+    },
+    {
+      "id": "gh_pend_7_7",
+      "name": "温室能耗待核验留痕 #7.7：中国气象数据网许可/配额待核验",
+      "metric_or_scope": "中国气象数据网许可/配额待核验",
+      "value": "中国气象数据网许可/配额待核验",
+      "unit": "见条目描述（口径待原文核定）",
+      "source_org": "官方五级用户/三级数据/API 仅单位用户已核（data.cma.cn 官方页）；配额、商业再分发、协议原文细则未核；包内引第三方目录为低权威",
+      "url": "https://data.cma.cn/data/index.html",
+      "version_or_date": "待核原文具体版本年份与发布时点",
+      "license": "仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可",
+      "download_method": "官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "审核分类结论：待核验（登记分级体系，商用前查协议原文）；原始说明：官方五级用户/三级数据/API 仅单位用户已核（data.cma.cn 官方页）；配额、商业再分发、协议原文细则未核；包内引第三方目录为低权威。中国气象数据网（data.cma.cn）已核官方五级用户体系（匿名/一般/实名/单位/科研）与三级数据分类、API仅单位用户可用；下载配额上限与商业再分发许可协议原文未核。本条目一律 used_in_model=False，不进模型、不作头条指标或能耗基准依据。",
+      "is_point_in_time": false,
+      "boundary": "待核验缺口留痕，严禁进入任何负荷模型计算或基准结论",
+      "model_values": {
+        "audit_no": "7.7",
+        "gap_summary": "官方五级用户/三级数据/API 仅单位用户已核（data.cma.cn 官方页）；配额、商业再分发、协议原文细则未核；包内引第三方目录为低权威",
+        "used_in_model_forced_false": true
+      }
     }
   ]
 }

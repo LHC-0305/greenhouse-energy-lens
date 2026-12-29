@@ -1,4 +1,4 @@
-"""第二轮核心模块（因果 DML、Newey–West HAC、在线保形与 Page CUSUM）单元/性质测试。
+"""因果去偏深化核心模块（因果 DML、Newey–West HAC、在线保形与 Page CUSUM）单元/性质测试。
 
 全部测试遵循仓库硬约束：
 - 不在仓库目录产生任何 .csv/.xlsx/.pkl 等数据文件（负向篡改核验使用 tmp_path 与 monkeypatch 临时副本）；
@@ -206,7 +206,7 @@ def test_drift_benchmark_heldout_fpr_and_adaptive_absorption(drift_bench_result)
 
 def test_offline_check_script_passes_and_negative_tamper_is_caught(tmp_path, monkeypatch):
     """正式仓库离线核验子进程退出码 0；在 tmp_path 篡改 JSON 数值后 check_existing() 必须报错（负向对照）。"""
-    script = ROOT / "scripts" / "export_round2_deepening.py"
+    script = ROOT / "scripts" / "export_causal_dml_deepening.py"
     proc = subprocess.run(
         [sys.executable, str(script), "--check"],
         cwd=str(ROOT),
@@ -217,11 +217,11 @@ def test_offline_check_script_passes_and_negative_tamper_is_caught(tmp_path, mon
     assert proc.returncode == 0, f"离线一致性核验失败：\n{proc.stdout}\n{proc.stderr}"
 
     sys.path.insert(0, str(ROOT / "scripts"))
-    import export_round2_deepening as exp_mod
+    import export_causal_dml_deepening as exp_mod
 
     doc = json.loads(exp_mod.JSON_PATH.read_text(encoding="utf-8"))
     doc["dml"]["summary"]["dml_mc_bias"] += 0.5  # 人为注入不一致偏差
-    fake_json = tmp_path / "round2_results.json"
+    fake_json = tmp_path / "causal_dml_deepening_results.json"
     fake_readme = tmp_path / "README.md"
     fake_json.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     fake_readme.write_text(exp_mod.README_PATH.read_text(encoding="utf-8"), encoding="utf-8")

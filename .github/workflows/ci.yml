@@ -43,7 +43,7 @@ jobs:
       - name: Verify committed README figures and benchmark snapshot consistency
         run: |
           python scripts/export_readme_figures.py --check
-          python scripts/export_round2_deepening.py --check
+          python scripts/export_causal_dml_deepening.py --check
           python scripts/export_weather_normalization.py --check
           python scripts/export_open_meteo_case.py --check
 
