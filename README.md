@@ -14,7 +14,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.50%2B-FF4B4B.svg)
-![Clean-room](https://img.shields.io/badge/data-100%25%20synthetic-0F766E.svg)
+![Clean-room](https://img.shields.io/badge/data-synthetic%20load%20%2B%20ERA5%20weather-0F766E.svg)
 
 > **重要声明（请先阅读）**
 > - 本仓库**不含任何温室实测数据、真实电表数据或第三方受限数据**。内置数据 100% 由 `greenhouse_lens/data/generator.py` 中的简化热平衡方程与随机过程实时合成，界面所有页面均显示 `合成演示数据 · 非实测` 横幅。
@@ -61,12 +61,12 @@ python scripts/export_readme_figures.py --check   # 秒级离线核验本页全�
 
 **Greenhouse Energy Lens** is an open-source, clean-room demonstration platform for greenhouse energy analytics and anomaly review, built with Python, Streamlit, scikit-learn and Plotly.
 
-- **100% synthetic data, generated in code:** A deterministic, physically inspired simulator (`HEAT_PUMP_COP=2.6`, `COOLING_COP=3.1` electricity-equivalent assumptions) produces hourly weather, indoor temperature, setpoints, lighting, ventilation and six end-use electricity components with an exact accounting identity. **No field measurements, competition datasets, or proprietary competition algorithms/parameters are included.**
+- **Synthetic load model + real ERA5 weather exception (explicitly labeled):** A deterministic, physically inspired simulator (`HEAT_PUMP_COP=2.6`, `COOLING_COP=3.1` electricity-equivalent assumptions) generates the main benchmark's indoor temperature, setpoints, lighting, ventilation and six end-use electricity components with an exact accounting identity. **Exception to 100% synthetic:** the weather-normalization and Shenyang case-study modules use cached **real ERA5 reanalysis meteorology** from Open-Meteo (`data/public/open_meteo_shenyang_hourly_2022_2024`, 13,176 hours, CC BY 4.0) to drive the **model-simulated (non-measured)** load model. **No field-measured greenhouse energy consumption, competition datasets, or proprietary competition algorithms/parameters are included.**
 - **Five interactive views:** (1) Energy & environment overview and end-use accounting; (2) Interpretable Ridge driver attribution (chronological holdout evaluation + grouped permutation importance + additive waterfall with explicit unexplained residual) and counterfactual scenario exploration; (3) Generic anomaly detection (domain rules, robust residual/MAD + meter flatline check, Isolation Forest on observables plus residual context, transparent voting fusion); (4) Alert event grouping, heuristic risk ranking and session-local triage workflow; (5) Scenario simulation, strict CSV import validation, exports and data dictionary.
 - **Strict provenance & leakage boundaries:** Synthetic ground-truth labels are read *only after* predictions to compute post-hoc metrics on synthetic datasets. External CSV uploads are stripped of label columns, forced to `is_synthetic=False`, and **never silently fall back to synthetic data** if validation fails. Evaluation metrics are reported as missing (`NaN`), never fabricated as zero, when ground truth is unavailable.
 - **Reproducible engineering:** One-command startup scripts for Windows/macOS/Linux, Docker configuration, CLI data generator with SHA-256 metadata, unit and headless UI tests (`AppTest`), clean-room boundary tests, and GitHub Actions CI.
 
-> All benchmark numbers in this repository are computed on **synthetic demo data** and do **not** represent field performance. MIT licensed.
+> Load/energy benchmarks in this repository are computed on **synthetic demo load data**; weather-normalization case studies additionally use **real public ERA5 meteorology** to drive the model-simulated load. Neither represents measured greenhouse field energy performance. MIT licensed.
 
 ---
 
@@ -210,13 +210,13 @@ python scripts/generate_data.py --dictionary-only --dictionary-out docs/data_dic
 | 名称 | 指标 / 口径与数值 | 版本 / 时点 | 许可与使用限制 | 核验状态 | 进基准模型 | 来源链接 | 下载方式 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 沈阳采暖季真实 ERA5 再分析气象缓存（2022–2024） | Open-Meteo Historical Archive API（ERA5/ERA5-Land）逐时温度缓存，占该专题气象输入 100%；负荷仍为演示物理模型（13176 小时（2022-10-15T00:00 至 2024-04-15T23:00 本地时间）） | 2022-10-15 至 2024-04-15（本地抓取缓存于 2026-12-27） | 气象数据 CC BY 4.0，须署名 Weather data by Open-Meteo.com；Open-Meteo 免费 API 服务限非商业用途 | 已复核 | 是 | [原页](https://open-meteo.com/en/docs/historical-weather-api) | 运行 python scripts/export_open_meteo_case.py --check 复算（或 --help 查看重新拉取参数） |
-| 默认主基准合成温室能耗与异常扰动数据 | 主看板与默认基准用的温室合成负荷、设备扰动与标签（100 % 合成负荷占比（非田间实测）） | v0.1.0 默认演示配置 | MIT License（合成演示数据，禁止当实测温室能耗引用） | 演示参数 | 是 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 运行 python scripts/generate_data.py 自定义天数生成 |
+| 默认主基准合成温室能耗与异常扰动数据 | 默认基准负荷/能耗曲线为代码实时机理合成（合成演示占比 100%，非温室实测电耗）；例外说明：气象归一化与沈阳实证模块使用已入库真实 ERA5 气象缓存（见 gh_shenyang_era5_cache）驱动模型合成负荷（100 % 合成负荷占比（非田间实测）） | v0.1.0 默认演示配置 | MIT License（合成演示数据，禁止当实测温室能耗引用） | 演示参数 | 是 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md) | 运行 python scripts/generate_data.py 自定义天数生成 |
 | Open-Meteo 数据许可与免费 API 服务条款边界 | API 返回数据按 CC BY 4.0 授权；免费 API 服务仅允许非商业用途（日调用 <10,000 次）（CC BY 4.0 许可标识） | 2026-12-29 在线复核现行条款页 | 数据 CC BY 4.0；免费 API 服务非商业限制（商业调用须订阅付费 API 套餐） | 已复核 | 否 | [原页](https://open-meteo.com/en/terms) | 网页阅读条款原文 |
 | 全国碳市场 CEA 收盘价（外部市场参考） | 上海环交所全国碳排放权交易综合价格时点收盘（仅外部参考，不进温室模型默认碳成本）（91.29 元/吨（收盘）） | 2026-12-28 15:00 时点（开盘90.00、最高91.70、最低89.99） | 交易所公开行情（引用须标明时点，禁止当固定价或实时价） | 已复核 | 否 | [原页](https://www.cneeex.com/zhhq/quotshown.html) | 人工访问官方行情页查看最新值 |
 | 荷兰温室园艺能源监测年报（国际对标参考） | 《Energemonitor van de Nederlandse glastuinbouw 2025》（报告号 2026-099）（2026-099 报告编号） | 2025 统计年度（2026 年 11 月出版） | 机构公开研究报告（引用须署名；图表再分发遵原报告版权条款） | 已复核 | 否 | [原页](https://edepot.wur.nl/726097) | 从 edepot.wur.nl/726097 官方页面下载 PDF 核对页码 |
 | ERA5-Land CDS 直接下载与 Climate.OneBuilding TMYx 许可细则 | 外部补充气候数据源（CDS 动态页面许可正文未提取到，TMYx 依各提供机构条款） | 持续更新数据集（具体版本下载时确定） | CDS 许可条款需在下载页面人工确认；TMYx 站点含 NOAA ISD 等多机构来源条款 | 待核验 | 否 | [原页](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) | 需注册 CDS 账号并确认条款后下载；本仓不分发 |
-| 能耗分解加法桥手算对账例（冬季后 20% 留出时段） | 参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh（38.857 kWh（手算桥末端值）） | v0.1.0 | MIT License（模型手算对账例） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 核对 README 手算核对段落与单元测试闭合断言 |
-| 负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正 | 注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%（-0.32 %（气象归一化节能率，朴素法虚报 +22.65%）） | v0.1.0 当前冻结基准 | MIT License（压力测试实跑结果） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens) | 运行 python3 scripts/export_weather_normalization.py --check 复核 |
+| 能耗分解加法桥手算对账例（冬季后 20% 留出时段） | 参考均值 29.087 + 气象驱动净效应 9.762 = 模型预测 38.849；再加未解释残差 0.008 = 实际均值 38.857 kWh（38.857 kWh（手算桥末端值）） | v0.1.0 | MIT License（模型手算对账例） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md) | 核对 README 手算核对段落与单元测试闭合断言 |
+| 负结果/安慰剂压力测试记录：无节能暖冬下朴素法虚报与归一化修正 | 注入真实节能率 η=0.0% 的暖冬压力测试：朴素日均能耗对比虚报节能 22.65%，气象归一化节能率回落至 -0.32%（-0.32 %（气象归一化节能率，朴素法虚报 +22.65%）） | v0.1.0 当前冻结基准 | MIT License（压力测试实跑结果） | 演示参数 | 否 | [原页](https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md) | 运行 python3 scripts/export_weather_normalization.py --check 复核 |
 <!-- END:DATA_SOURCE_TABLE -->
 
 ## 5. 可复现基准（合成数据实测输出）
@@ -311,7 +311,7 @@ pytest -q
 - `tests/test_anomaly_and_alerts.py`：纯净合成数据上规则法 0 误报、融合策略票数单调性、**篡改/删除真值标签后预测结果逐位不变**（验证真值绝不进入预测）、预警事件分组与处置记录纯函数不可变性。
 - `tests/test_attribution_and_kpis.py`：特征白名单防内源变量泄漏、时间切分无未来泄漏、瀑布桥接残差闭合至 `1e-9`、情景方向与 OOD 标记、KPI 守恒。
 - `tests/test_cli_and_dependencies.py`：CLI 输出与 SHA-256 元数据、`requirements.txt` 与 `pyproject.toml` 依赖严格同步、包入口与部署配置存在性。
-- `tests/test_privacy_boundary.py`：全仓库源码/文档扫描（不含专有算法缩写、内部参数常数、外部受限项目代号、个人绝对用户路径字面量）、仓库内无数据文件或密钥、`.gitignore` 拦截私有数据与密钥。
+- `tests/test_privacy_boundary.py`：全仓库源码/文档扫描（不含专有算法缩写、内部参数常数、外部受限项目代号、个人绝对用户路径字面量）、按测试规则仓库非豁免目录（跳过 `data/generated|raw|private|external`）内无 `.csv`/`.xlsx` 等表格数据文件（公开 ERA5 气象缓存以 `.json` 数据文件及 `.meta.json` 元数据形式存放于 `data/public/`），且无 `.env`/`secrets.toml`/`*.pem`/`*.key` 密钥文件、`.gitignore` 拦截私有数据与密钥。
 - `tests/test_app_smoke.py`：基于 Streamlit `AppTest` 的无头端到端测试——6 个视图切换、次级交互控件、预警表单保存/重置/换种子隔离、外部 CSV 带毒标签上传剥离、无分项列 CSV 全页面兜底、非法 CSV 不静默回退、48 行小样本降级渲染。
 - `tests/test_export_and_handcheck.py`：KPI 手算核对、分项守恒 `<1e-9`、P/R/F1 由整数混淆计数复算、处置记录纯函数不可变、CSV/Excel 公式注入防护与回读、表名清洗去重与冻结首行、HTML XSS 转义/自包含/两次字节一致/无 figure 泄漏、静态图在 `rcdefaults()` 下零缺字告警、公开函数 docstring 检查、`examples/` 子进程实跑不留文件、导出中心 AppTest（含 48 行无归因外部降级）。
 - `tests/test_readme_consistency.py`：README 包含基准 JSON 全部 `check_strings` 与 4 张 PNG，`docs/benchmarks.md` 与 JSON 逐字一致，子进程 `--check` 退出码 0，无个人绝对路径。
@@ -417,7 +417,7 @@ greenhouse-energy-lens/
 ---
 
 <!-- ROUND2_SECTION_START -->
-## 11. 第二轮方法级强化：因果双重机器学习（DML）去偏与持续效率漂移诊断（实测结果）
+## 11. 因果双重机器学习（DML）去偏与持续效率漂移诊断（实测结果）
 
 > **数据与因果边界（先读这段再看数字）**
 > - **因果基准是半合成验证数据，不是田间实测因果效应**：真实温室运行数据里“处理变量（通风开度）”与天气高度内生混杂、且没有可观测的随机分配实验对照，直接拿观测数据跑因果回归会混入未观测混杂。因此本模块显式构造结构方程：真实偏效应 `θ_true = 0.42 kWh/百分点通风开度上调`，内生行为机制 `T = clip(15 + 0.05·solar + 1.2·(T_out−13) + u_t, 0, 80)`，非线性基线 `g(X)` 含 1.3 次采暖幂次、二次冷负荷拐点与辐照×低温交叉项，扰动 `u_t`、`ε_y` 均为 AR(1) 自相关过程。
@@ -515,7 +515,7 @@ python scripts/export_round2_deepening.py --check   # 纯标准库离线核验 J
 <!-- ROUND2_SECTION_END -->
 
 <!-- WEATHER_NORM_SECTION_START -->
-## 气象归一化与 HDD/CDD 度日节能归因（第三轮硬核增量，IPMVP Option C 统计口径）
+## 气象归一化与 HDD/CDD 度日节能归因（IPMVP Option C 统计口径）
 
 > **数据声明**：合成演示数据（内置物理启发生成器，非田间实测电表）。压力测试场景为显式注入节能率 η_true 的合成实验，目的仅为验证模型在已知真值下的恢复精度，**不是田间实测节能承诺**。计算核心位于 `greenhouse_lens/analytics/weather_normalization.py`（纯 NumPy/pandas 闭式最小二乘 `np.linalg.lstsq`，核心包不 import streamlit/plotly），结果单一事实源为 `docs/weather_normalization_results.json`。
 

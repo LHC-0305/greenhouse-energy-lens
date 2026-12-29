@@ -23,22 +23,24 @@
         "start": "2022-10-15T00:00",
         "end": "2024-04-15T23:00",
         "sha256": "250a7708f4b9dc581e50151d473b8aa14702c2286ee0cca73568378138bec7c3"
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "gh_synthetic_main_demo",
       "name": "默认主基准合成温室能耗与异常扰动数据",
-      "metric_or_scope": "主看板与默认基准用的温室合成负荷、设备扰动与标签",
+      "metric_or_scope": "默认基准负荷/能耗曲线为代码实时机理合成（合成演示占比 100%，非温室实测电耗）；例外说明：气象归一化与沈阳实证模块使用已入库真实 ERA5 气象缓存（见 gh_shenyang_era5_cache）驱动模型合成负荷",
       "value": 100,
       "unit": "% 合成负荷占比（非田间实测）",
       "source_org": "本项目合成数据发生器（greenhouse_lens/data/generator.py）",
-      "url": "https://github.com/LHC-0305/greenhouse-energy-lens",
+      "url": "https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md",
       "version_or_date": "v0.1.0 默认演示配置",
       "license": "MIT License（合成演示数据，禁止当实测温室能耗引用）",
       "download_method": "运行 python scripts/generate_data.py 自定义天数生成",
       "verification_status": "演示参数",
       "used_in_model": true,
-      "evidence_note": "主基准数据为半物理合成发生器生成（已知场景扰动用于测试归因与异常检测算法），负荷与标签均为合成演示口径；与上面真实 ERA5 气象缓存分开标识，绝不混称实测。"
+      "evidence_note": "主基准数据为半物理合成发生器生成（已知场景扰动用于测试归因与异常检测算法），负荷与标签均为合成演示口径；与上面真实 ERA5 气象缓存分开标识，绝不混称实测。 补充边界：本条目 100% 合成口径仅针对默认基准负荷/能耗序列，气象归一化实证所用气象输入来自已核 CC BY 4.0 的真实 ERA5 缓存（已在首屏徽章、英文数据声明与 README 正文同步披露 ERA5 例外）。",
+      "is_point_in_time": false
     },
     {
       "id": "openmeteo_licence_terms",
@@ -53,7 +55,8 @@
       "download_method": "网页阅读条款原文",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "本次直接打开 open-meteo.com/en/terms 与 /en/licence 核实：API 数据为 CC BY 4.0，但免费 API 服务仅限非商业用途（个人、公共机构公开研究、教学等），商业产品/带广告或订阅网站需订阅。本仓快照为已下载公开数据并按 CC BY 4.0 署名。"
+      "evidence_note": "本次直接打开 open-meteo.com/en/terms 与 /en/licence 核实：API 数据为 CC BY 4.0，但免费 API 服务仅限非商业用途（个人、公共机构公开研究、教学等），商业产品/带广告或订阅网站需订阅。本仓快照为已下载公开数据并按 CC BY 4.0 署名。",
+      "is_point_in_time": false
     },
     {
       "id": "cea_spot_2026_12_28_gh",
@@ -84,7 +87,8 @@
       "download_method": "从 edepot.wur.nl/726097 官方页面下载 PDF 核对页码",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "直接打开官方库页面核实题名、报告号 2026-099、出版地 Wageningen 2026年11月及摘要（2025 年荷兰玻璃温室能耗与CO2排放同比增加，但仍低于2022年水平）。具体 PJ 指标未逐页核对原表不录入基准；且荷兰/北欧设施园艺能耗基准不可直接套沈阳。"
+      "evidence_note": "直接打开官方库页面核实题名、报告号 2026-099、出版地 Wageningen 2026年11月及摘要（2025 年荷兰玻璃温室能耗与CO2排放同比增加，但仍低于2022年水平）。具体 PJ 指标未逐页核对原表不录入基准；且荷兰/北欧设施园艺能耗基准不可直接套沈阳。",
+      "is_point_in_time": false
     },
     {
       "id": "cds_era5land_and_tmyx_license",
@@ -99,7 +103,8 @@
       "download_method": "需注册 CDS 账号并确认条款后下载；本仓不分发",
       "verification_status": "待核验",
       "used_in_model": false,
-      "evidence_note": "本次 web_fetch 打开 CDS 数据集页仅返回动态标题未提取许可正文，TMYx 首页未给出统一单一许可证文本；按红线标待核验、不进入基准模型（本仓真实气象统一使用已核 CC BY 4.0 的 Open-Meteo 分发源）。"
+      "evidence_note": "本次 web_fetch 打开 CDS 数据集页仅返回动态标题未提取许可正文，TMYx 首页未给出统一单一许可证文本；按红线标待核验、不进入基准模型（本仓真实气象统一使用已核 CC BY 4.0 的 Open-Meteo 分发源）。",
+      "is_point_in_time": false
     },
     {
       "id": "hand_bridge_additive_example",
@@ -108,7 +113,7 @@
       "value": 38.857,
       "unit": "kWh（手算桥末端值）",
       "source_org": "greenhouse 气象归一化加法桥（README 手算核对原文）",
-      "url": "https://github.com/LHC-0305/greenhouse-energy-lens",
+      "url": "https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md",
       "version_or_date": "v0.1.0",
       "license": "MIT License（模型手算对账例）",
       "download_method": "核对 README 手算核对段落与单元测试闭合断言",
@@ -121,7 +126,8 @@
         "pred_mean": 38.849,
         "unexplained": 0.008,
         "actual_mean": 38.857
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "negative_warm_winter_placebo_stress",
@@ -130,7 +136,7 @@
       "value": -0.32,
       "unit": "%（气象归一化节能率，朴素法虚报 +22.65%）",
       "source_org": "docs/weather_normalization_results.json 的 check_strings 真实快照",
-      "url": "https://github.com/LHC-0305/greenhouse-energy-lens",
+      "url": "https://github.com/LHC-0305/greenhouse-energy-lens/blob/main/README.md",
       "version_or_date": "v0.1.0 当前冻结基准",
       "license": "MIT License（压力测试实跑结果）",
       "download_method": "运行 python3 scripts/export_weather_normalization.py --check 复核",
@@ -140,7 +146,8 @@
       "model_values": {
         "naive_pct": 22.65,
         "weather_norm_pct": -0.32
-      }
+      },
+      "is_point_in_time": false
     }
   ]
 }

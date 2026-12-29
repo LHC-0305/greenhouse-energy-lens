@@ -328,7 +328,7 @@ def render_section_md(doc: dict[str, Any]) -> str:
     lines: list[str] = []
     a = lines.append
     a(START_MARK)
-    a("## 气象归一化与 HDD/CDD 度日节能归因（第三轮硬核增量，IPMVP Option C 统计口径）")
+    a("## 气象归一化与 HDD/CDD 度日节能归因（IPMVP Option C 统计口径）")
     a("")
     a(
         f"> **数据声明**：{doc['data_badge']}。压力测试场景为显式注入节能率 η_true 的合成实验，目的仅为验证模型在已知真值下的恢复精度，**不是田间实测节能承诺**。计算核心位于 `greenhouse_lens/analytics/weather_normalization.py`（纯 NumPy/pandas 闭式最小二乘 `np.linalg.lstsq`，核心包不 import streamlit/plotly），结果单一事实源为 `docs/weather_normalization_results.json`。"
