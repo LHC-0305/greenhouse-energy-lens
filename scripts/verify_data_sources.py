@@ -41,6 +41,11 @@ REQUIRED_FIELDS = (
 VALID_STATUS = {"已复核", "演示参数", "待核验"}
 DATE_RE = re.compile(r"20\d{2}-\d{2}-\d{2}")
 
+_EXPECTED_GH_PYTEST_COLLECTED = 126
+_EXPECTED_GH_TEST_FUNCTION_DEFS = 110
+_GH_TC_BEGIN = "<!-- BEGIN:TEST_COUNT -->"
+_GH_TC_END = "<!-- END:TEST_COUNT -->"
+
 
 def load_data() -> dict:
     """读取本仓唯一来源表 JSON 文件。"""
@@ -178,7 +183,92 @@ def repo_extra_checks(data: dict) -> None:
         (ROOT / "docs" / "weather_normalization_results.json").read_text(encoding="utf-8")
     )
     assert any(("22.65%" in s and "-0.32%" in s) for s in _wn["check_strings"])
+
+    check_pipeline_sandbox_locks(data)
     # END extra handcheck hook
+
+
+def _gh_ast_test_defs() -> int:
+    """Count test_* function definitions via AST (separate from pytest collected item count)."""
+    import ast as _ast
+
+    total = 0
+    for f in sorted((ROOT / "tests").glob("test_*.py")):
+        for node in _ast.walk(_ast.parse(f.read_text(encoding="utf-8"))):
+            if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)) and node.name.startswith(
+                "test_"
+            ):
+                total += 1
+    return total
+
+
+def render_gh_test_count_block() -> str:
+    """Render test count declaration block (collected vs function definitions)."""
+    n_defs = _gh_ast_test_defs()
+    return (
+        _GH_TC_BEGIN + "\n"
+        f"> **测试计数声明（口径分开）**：`pytest --collect-only` 实测收集测试项数 **{_EXPECTED_GH_PYTEST_COLLECTED}** 项；"
+        f"源码 AST 统计 `test_*` 函数定义数 **{n_defs}** 个（差值 {_EXPECTED_GH_PYTEST_COLLECTED - n_defs} 项来自 `parametrize` 展开；含非能耗管线沙箱新增测试 11 个函数）。"
+        "全量通过/跳过数以实跑 `pytest -q` 汇总行为准（本地已自拉取缓存数据时真实回放测试不跳过）。\n"
+        + _GH_TC_END
+    )
+
+
+def check_pipeline_sandbox_locks(data: dict) -> None:
+    """Lock D-03/D-05 pipeline_sandbox hard flags, checksums, proxy assumptions and README boundaries."""
+    from greenhouse_lens.analytics import external_sandbox as es
+
+    sb = [s for s in data["sources"] if s.get("role") == "pipeline_sandbox"]
+    assert len(sb) == 2, f"pipeline_sandbox 条目应恰为 2 条，实际 {len(sb)}"
+    by_id = {s["id"]: s for s in data["sources"]}
+    s03 = by_id["d03_koidra_agc2022_pipeline_sandbox"]
+    s05 = by_id["d05_mendeley_54htxm94bv_pipeline_sandbox"]
+    for s, meta in ((s03, es.D03_SANDBOX_META), (s05, es.D05_SANDBOX_META)):
+        # C-03 / E-03(8): flipping energy_measured to True or climate_zone to Shenyang fails verify
+        assert s.get("energy_measured") is False and s["model_values"]["energy_measured"] is False
+        assert (
+            s.get("climate_zone") != "Shenyang" and s["model_values"]["climate_zone"] != "Shenyang"
+        )
+        assert s["used_in_model"] is False and s["model_values"]["role"] == "pipeline_sandbox"
+        assert meta["energy_measured"] is False and meta["climate_zone"] != "Shenyang"
+        assert s["model_values"]["energy_measured"] == meta["energy_measured"]
+        assert s["model_values"]["climate_zone"] == meta["climate_zone"]
+
+    assert s03["model_values"]["expected_sha256"] == es.D03_EXPECTED_SHA256
+    assert s05["model_values"]["expected_sha256"] == es.D05_EXPECTED_SHA256
+    assert s03["model_values"]["u_heat_proxy_coeff_w_m2k"] == es.U_HEAT_PROXY_COEFF_W_M2K
+    assert s03["model_values"]["co2_outdoor_assumed_ppm"] == es.CO2_OUTDOOR_ASSUMED_PPM == 420.0
+    assert (
+        s05["model_values"]["hysteresis_on_c"] == 30.0
+        and s05["model_values"]["hysteresis_off_c"] == 22.0
+    )
+    for s in (s03, s05):
+        assert s["verification_status"] == "已复核" and "2026-12-30" in str(
+            s["model_values"]["license_checked_on"]
+        )
+        assert s["model_values"]["license_checked_on"] == "2026-12-30"
+
+    readme = README_PATH.read_text(encoding="utf-8")
+    for frag in (
+        "energy_measured=false",
+        "寒区实测数据排查结论",
+        "禁止用境外",
+        "u_heat",
+        "代理量",
+        "MeteoBlue",
+        "链接实物不符",
+        "420",
+        es.D05_EXPECTED_SHA256,
+    ):
+        assert frag in readme, f"README 缺少沙箱边界锁定片段: {frag}"
+    # Keep headline F1 0.941 intact
+    assert "0.941" in readme
+
+    assert _gh_ast_test_defs() == _EXPECTED_GH_TEST_FUNCTION_DEFS
+    assert _GH_TC_BEGIN in readme and _GH_TC_END in readme
+    i = readme.index(_GH_TC_BEGIN)
+    j = readme.index(_GH_TC_END, i) + len(_GH_TC_END)
+    assert readme[i:j] == render_gh_test_count_block()
 
 
 def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) -> str:
@@ -251,6 +341,10 @@ def main() -> None:
         assert args.anchor_h2, "--update-readme 首次插入需指定 --anchor-h2"
         text = README_PATH.read_text(encoding="utf-8")
         new_text = _replace_or_insert_block(text, render_full_block(load_data()), args.anchor_h2)
+        if _GH_TC_BEGIN in new_text and _GH_TC_END in new_text:
+            i = new_text.index(_GH_TC_BEGIN)
+            j = new_text.index(_GH_TC_END, i) + len(_GH_TC_END)
+            new_text = new_text[:i] + render_gh_test_count_block() + new_text[j:]
         README_PATH.write_text(new_text, encoding="utf-8")
         print(check_all())
     elif args.online:

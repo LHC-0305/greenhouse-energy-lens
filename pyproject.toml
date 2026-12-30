@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Greenhouse Energy Lens contributors" }]
 keywords = ["greenhouse", "energy", "anomaly-detection", "explainable-ai", "streamlit"]
 dependencies = [
-    "numpy>=1.26,<3",
+    "numpy>=1.26,<2.7",
     "pandas>=2.1,<4",
     "plotly>=5.20,<7",
     "matplotlib>=3.8,<4",

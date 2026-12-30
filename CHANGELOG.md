@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-30
+
+- 新增境外温室非能耗管线沙箱 `greenhouse_lens/analytics/external_sandbox.py`（D-03 温湿-CO₂ 状态转移与 `u_heat` 代理量测试、D-05 空间梯度与 30/22 °C 迟滞告警测试），自拉取脚本 `scripts/fetch_greenhouse_sandbox_data.py` 与官方 SHA-256 锁定，`energy_measured=false` 与 `climate_zone != Shenyang` 三方硬锁；README 补充禁止校准边界、寒区实测供暖能耗开放数据排查结论与已评估未采用清单；numpy 依赖上限收紧为 `<2.7` 并在 numpy 2.6.0（含 pandas 3.x / pyarrow 26）干净环境下全量测试验证。
+
 ## [0.1.0] - 2026-12-25
 
 首个开源净室演示基线版本。

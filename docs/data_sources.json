@@ -867,6 +867,76 @@
         "gap_summary": "官方五级用户/三级数据/API 仅单位用户已核（data.cma.cn 官方页）；配额、商业再分发、协议原文细则未核；包内引第三方目录为低权威",
         "used_in_model_forced_false": true
       }
+    },
+    {
+      "id": "d03_koidra_agc2022_pipeline_sandbox",
+      "name": "D-03 AGC 第 3 届 Koidra.AGC2022.1 非能耗管线沙箱（境外生菜温室气候控制）",
+      "metric_or_scope": "仅温湿-CO2 状态转移与异常管线测试：Tair/Rhair/CO2air/Tpipe/VentLee/VentWind + 室外 Iglob/Tout；u_heat=(Tpipe−Tair)×5 W/(m²·K) 为代理量，室外 CO2 420 ppm 为假设值",
+      "value": "实测 12,384 行，2022-02-01 至 2022-03-15 共 43 天跨度（5 min 名义网格带时间戳抖动，非原审核未解压估计的 15 min/35 天）；三文件 SHA-256 锁定",
+      "unit": "°C / % / ppm / 开度%（代理热流 W/m² 非实测能耗）",
+      "source_org": "CEAOD/Data GitHub（Koidra.AGC2022.1）与 4TU 原包（DOI 10.4121/21960932.v1）",
+      "url": "https://github.com/CEAOD/Data/tree/main/GH_Lettuce/Koidra.AGC2022.1",
+      "version_or_date": "核查与自拉取日期 2026-12-30（AGC 2022 赛季加工版）",
+      "license": "加工仓子目录 LICENSE 原文为 MIT（Copyright 2023 Koidra Tech Inc.：https://github.com/CEAOD/Data/blob/main/GH_Lettuce/Koidra.AGC2022.1/LICENSE）；4TU 原包原页 JSON-LD 声明 CC BY 4.0（https://data.4tu.nl/datasets/21960932）",
+      "download_method": "python scripts/fetch_greenhouse_sandbox_data.py --dataset d03 --out-dir data/external/pipeline_sandbox（自拉取 + 三文件 SHA-256 校验，本体不入 git）",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "is_point_in_time": false,
+      "evidence_note": "审核时点未取到许可原文，本次执行实际在线核到加工仓子目录 LICENSE 原文（MIT 许可正文 Copyright 2023 Koidra Tech Inc.）与 4TU 原页 JSON-LD license=https://creativecommons.org/licenses/by/4.0/（核查日期 2026-12-30）。实测开度列为 VentLee 与 VentWind 双列（无单列 Vent），weather.csv 的 'Tout '/'Pyrgeo ' 尾随空格已清洗。代理量 u_heat 与 420 ppm 假设 CO2 不得读作实测能耗/成本/碳排；energy_measured=false、climate_zone != Shenyang、role=pipeline_sandbox、used_in_model=false。",
+      "role": "pipeline_sandbox",
+      "energy_measured": false,
+      "climate_zone": "Non_Shenyang_AGC2022_greenhouse_climate",
+      "model_values": {
+        "role": "pipeline_sandbox",
+        "energy_measured": false,
+        "climate_zone": "Non_Shenyang_AGC2022_greenhouse_climate",
+        "expected_sha256": {
+          "Reference/GreenhouseClimate.csv": "a58349fab639dae58064aaa0e143636399b5165471d15e866d4ce867f56b3abf",
+          "Reference/GreenhouseControls.csv": "2ad2261352ceafd1998692b41e158cfd59a4f94ae2b60531f375a2dd99aafa47",
+          "weather.csv": "cb60a6ec04a090e63759d5ed05292beee90e65470acc9f55e5e50932c7933358"
+        },
+        "u_heat_proxy_coeff_w_m2k": 5.0,
+        "co2_outdoor_assumed_ppm": 420.0,
+        "rows_climate": 12384,
+        "days_span": 43,
+        "nominal_grid_min": 5,
+        "license_urls": [
+          "https://github.com/CEAOD/Data/blob/main/GH_Lettuce/Koidra.AGC2022.1/LICENSE",
+          "https://data.4tu.nl/datasets/21960932"
+        ],
+        "license_checked_on": "2026-12-30"
+      }
+    },
+    {
+      "id": "d05_mendeley_54htxm94bv_pipeline_sandbox",
+      "name": "D-05 南非东向温室拱棚温湿与风机迟滞非能耗管线沙箱（Mendeley 54htxm94bv.1）",
+      "metric_or_scope": "仅空间梯度异常与执行器迟滞告警测试：29 m 拱棚三点 DHT22 温湿 + Fan/Wet Wall State（'T'/'F'）；30°C 开 / 22°C 关 8°C 迟滞；无供暖、无 CO2、无光照实测",
+      "value": "v1 Full Data Set.csv 45,832 行（Time 中位间隔 301 s 约 5 min，跨午夜回绕 164 次约 165 天跨度），官方 SHA-256 锁定",
+      "unit": "°C / %RH / 布尔状态",
+      "source_org": "Mendeley Data（Hull, Mabitsela, Phiri, Booysen 等，Stellenbosch University）",
+      "url": "https://data.mendeley.com/datasets/54htxm94bv/1",
+      "version_or_date": "Version 1（10.17632/54htxm94bv.1；许可核查与拉取日期 2026-12-30）",
+      "license": "数据集页 JSON-LD 明示 CC BY 4.0（原文链接 http://creativecommons.org/licenses/by/4.0）；注意伴随论文许可 CC BY-NC-ND 不是数据许可，本仓按数据集页 CC BY 4.0 原文并坚持自拉取不镜像",
+      "download_method": "python scripts/fetch_greenhouse_sandbox_data.py --dataset d05 --out-dir data/external/pipeline_sandbox（自拉取 v1 文件并核对官方 SHA-256 e4051527575af636...）",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "is_point_in_time": false,
+      "evidence_note": "Mendeley v1 API 与数据集页核得 Full Data Set.csv 官方 SHA-256 = e4051527575af636c0e9be940ec6f8b084ed31743d1441371d69647455c4191a（与本地自拉取完全一致）及数据页 JSON-LD license text='CC BY 4.0'（核查日期 2026-12-30）。原始 Date 列公历年份异常（首行 1931/12/22）故按行序与 Time 推进处理；Training/Test 集的室外辐射与气温来自 MeteoBlue 插值非同址实测，主沙箱只用 Full Data Set.csv。energy_measured=false、climate_zone != Shenyang、role=pipeline_sandbox、used_in_model=false。",
+      "role": "pipeline_sandbox",
+      "energy_measured": false,
+      "climate_zone": "South_Africa_east_facing_tunnel_non_Shenyang",
+      "model_values": {
+        "role": "pipeline_sandbox",
+        "energy_measured": false,
+        "climate_zone": "South_Africa_east_facing_tunnel_non_Shenyang",
+        "expected_sha256": "e4051527575af636c0e9be940ec6f8b084ed31743d1441371d69647455c4191a",
+        "hysteresis_on_c": 30.0,
+        "hysteresis_off_c": 22.0,
+        "rows_full_dataset": 45832,
+        "license_url": "http://creativecommons.org/licenses/by/4.0",
+        "license_checked_on": "2026-12-30",
+        "meteoblue_interpolated_not_measured": true
+      }
     }
   ]
 }

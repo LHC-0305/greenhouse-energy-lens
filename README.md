@@ -193,6 +193,52 @@ python scripts/generate_data.py --dictionary-only --dictionary-out docs/data_dic
 4. **度时指标与负荷口径边界**：HDD18（建筑供暖度日）不替代作物基温对应的积温指标；GB 55015-2021 为全文强制节能规范但未单列种植温室专项限额；DB23/1270-2019 的 `qS=q/η1` 拆分公式只借系统/末端计量口径，不作温室限额。
 5. **ERA5 与中国气象数据网（CMA）边界**：ERA5 single levels / ERA5-Land 官方产品与 CC BY 4.0 许可已核（ERA5-Land 固化档延迟约 2–3 个月、ERA5-Land-T 近实时档约 5 天；`total_evaporation` 改名对月平均目录的影响范围待核）；中国气象数据网官方五级用户体系（匿名/一般/实名/单位/科研）、三级数据分类与 API 限单位用户可用已核，但配额细则与商业再分发协议未核，整体登记为待核验（`gh_pend_7_7`，`used_in_model: false`）。
 
+### 境外温室实测数据非能耗管线沙箱、禁止校准边界与寒区实测数据排查结论
+
+> **天花板不降级**：本仓合成物理负荷声明与既有异常检测基准（冬季融合 F1 **0.941**）原样保留。以下两个境外公开数据集仅用于**管线机制沙箱验收**，在 manifest 条目、代码常量、测试断言三处硬标记 **`energy_measured=false`**、**`climate_zone != Shenyang`**（非沈阳寒区日光温室），角色均为 `pipeline_sandbox`，`used_in_model=false`（verify 强制拦截任何把 `energy_measured` 翻为 true 或 `climate_zone` 改成 `Shenyang` 的漂移）。数据本体**不随仓镜像分发**，均由开发者自拉取并核对锁定 SHA-256。
+
+#### D-03（AGC 第 3 届 / Koidra.AGC2022.1）：温湿-CO₂ 状态转移与异常管线沙箱
+
+- **自拉取与校验和**：
+  ```bash
+  python scripts/fetch_greenhouse_sandbox_data.py --dataset d03 --out-dir data/external/pipeline_sandbox
+  python scripts/fetch_greenhouse_sandbox_data.py --dataset d03 --out-dir data/external/pipeline_sandbox --verify-only
+  ```
+  三个文件的锁定 SHA-256：`Reference/GreenhouseClimate.csv` = `a58349fab639dae58064aaa0e143636399b5165471d15e866d4ce867f56b3abf`、`Reference/GreenhouseControls.csv` = `2ad2261352ceafd1998692b41e158cfd59a4f94ae2b60531f375a2dd99aafa47`、`weather.csv` = `cb60a6ec04a090e63759d5ed05292beee90e65470acc9f55e5e50932c7933358`。拉取失败或哈希不符时脚本响亮报错退出，绝不生成合成数据顶替。
+- **实测口径纠正（以解压实测为准）**：气候表 `GreenhouseClimate.csv` 实测为 **12,384 行**、`2022-02-01 00:00` 至 `2022-03-15 23:55` 共 **43 天跨度**，每天 288 个采样点（**5 min 名义网格**，单点时间戳有分钟级抖动，间隔 p10=240 s / 中位 300 s / p90=360 s）——纠正原审核包未解压估算的「15 min / 35 天」。开度列为双列 **`VentLee`（0–100）与 `VentWind`（0–83.5）**（原文件无单列 `Vent`）；室外气象表 `weather.csv` 的 `'Tout '`、`'Pyrgeo '` 列名带尾随空格，沙箱加载代码已显式 `.strip()` 清洗并测试锁定。
+- **严格用途与代理量标注（代码注释 / manifest / README 三处一致）**：只做温湿-CO₂ 状态转移与异常管线测试。供暖输入采用 `u_heat=(Tpipe−Tair)×5 W/(m²·K)`，**它是代理量，不得读作实测能耗/成本/碳排**；数据内**没有实测供暖功率、没有 CO₂ 质量流量**，室外 CO₂ 浓度 **`420 ppm` 是假设值**而非实测值。由于未供暖时段 `Tpipe` 常为 0（最小 0、最大 71.3 °C），原式代理量会出现负值（负值来源已用 `heating_positive_flag` 标志位分离说明，仅用于管线符号逻辑测试，绝不作热量解释）。
+- **许可原文核查记录（核查日期 2026-12-30）**：审核时点未取到许可原文；本次接入实际在线核到：
+  - CEAOD/Data 加工仓该子目录 `LICENSE` 原文为 **MIT License（`Copyright 2023 Koidra Tech Inc.`）**，原文件链接 `https://github.com/CEAOD/Data/blob/main/GH_Lettuce/Koidra.AGC2022.1/LICENSE`（raw URL HTTP 200 核到 MIT 正文）；
+  - 4TU 原始包 `https://data.4tu.nl/datasets/21960932`（DOI `10.4121/21960932.v1`）原页 JSON-LD 明确写 `"license": "https://creativecommons.org/licenses/by/4.0/"`（**CC BY 4.0**）。
+  - 注：同系列其他图像集的许可不可类推；本条只依据上述已核原文链接。数据仍坚持自拉取、不随仓分发。
+
+#### D-05（南非东向温室拱棚 Mendeley `54htxm94bv.1`）：空间梯度异常与执行器迟滞告警沙箱
+
+- **自拉取与校验和**：
+  ```bash
+  python scripts/fetch_greenhouse_sandbox_data.py --dataset d05 --out-dir data/external/pipeline_sandbox
+  python scripts/fetch_greenhouse_sandbox_data.py --dataset d05 --out-dir data/external/pipeline_sandbox --verify-only
+  ```
+  v1 `Full Data Set.csv` 文件 id `64b5ed0a-9cd2-4d4e-82a7-4de0a42cf4df`，官方 API v1 元数据 SHA-256 与本地自拉取文件实算均为 **`e4051527575af636c0e9be940ec6f8b084ed31743d1441371d69647455c4191a`**（1,877,161 字节）。沙箱只处理 v1 主数据文件（官方 v1 `Training Set.csv` 的 SHA-256 `81624b3b...` 与 v2 不同，为避免跨版本混用不纳入锁定清单）。
+- **实测口径与原始缺陷如实披露**：v1 `Full Data Set.csv` 实测 **45,832 行 9 列**；`Time` 列中位间隔 **301 秒**（约 5 min），跨午夜回绕 164 次（约 **165 天**跨度，原审核草稿估算 162 天以实测回绕口径为准）；**原始 `Date` 列格式异常（首行 `1931/12/22`、末行 `2014/06/23`）**，故沙箱**不依赖其公历年份**，按行序与 `Time` 时分秒推进构造单调相对分钟数（测试含跨午夜回绕断言）。三点温湿为 `Temperature Front/Middle/Back` 与 `Humidity Front/Middle/Back`（温度含 0 °C 异常读数，已单列传感器异常标志），执行器列 `Fan/Wet Wall State` 取 `'T'`/`'F'`。
+- **严格用途与 MeteoBlue 插值边界**：只许做**空间梯度异常**（`Temperature Front − Temperature Back` 绝对差实测中位 1.0 °C、P99 6.0 °C、最大 24 °C，阈值 8 °C 检出测试）与**执行器迟滞告警**（29 m 拱棚以中部传感器控风机湿帘：**高于 30 °C 开、降至 22 °C 关，8 °C 迟滞带**；实测迟滞越限检出 `fan_on & T<22` 共 **3** 点、`~fan_on & T>30` 共 **1** 点，测试锁定精确计数）测试。配套 `Training Set.csv` / `Test Set.csv` 中的室外太阳辐射与室外气温来自 **MeteoBlue 插值**（外部网格插值/气象来源），**非同址拱棚实测**；沙箱主测试只使用 `Full Data Set.csv` 的三点温湿与执行器布尔状态。该数据集**无供暖实测、无 CO₂ 实测、无光照实测**。
+- **许可原文核查记录（核查日期 2026-12-30）**：Mendeley 数据页 `https://data.mendeley.com/datasets/54htxm94bv/1` 的 JSON-LD 明示 `"license": {"url": "http://creativecommons.org/licenses/by/4.0", "text": "CC BY 4.0"}`——即**数据集许可为 CC BY 4.0**；伴随论文的 `CC BY-NC-ND` **不是数据许可**，禁止拿论文许可替代数据集许可（反之亦然）。自拉取不镜像原则继续执行。
+
+#### 禁止校准边界（三条硬禁令）
+
+1. **禁止用境外数据校准沈阳冬季采暖负荷基线/峰谷分布/能耗归因系数**：D-03、D-05 气候背景、围护结构与种植场景均非沈阳寒区日光温室，严禁将其状态分布、代理热流或风机运行比例用于校准本仓合成负荷基线或归因模型。
+2. **禁止把代理量或计算量读作实测真值**：`u_heat` 代理量、AGC 系列 `computed` 能耗字段、D-05 `Training/Test` 中的 MeteoBlue 插值室外辐射/气温与假设的 `420 ppm` 室外 CO₂ 均非本场景实测能耗真值。
+3. **禁止混淆许可主体**：禁止把伴随论文许可写成数据集许可、把加工仓工具代码许可随意套用于原包，或将未核到许可原文的同系列图像集许可类推使用；论文许可 ≠ 数据集许可，工具仓许可 ≠ 源数据许可。
+
+#### 寒区实测数据排查结论
+
+- **结论定版**：截至核查日，在公开渠道**未找到「沈阳/东北寒区日光温室冬季实测供暖能耗」的开放数据集**。本仓合成负荷声明不降级，F1 **0.941** 基准不受影响。
+- **已排查来源精简清单**：① 中文期刊学位论文公开检索（多数仅有能耗汇总统计图/表，无逐时原始供暖功率表开放下载）；② 加拿大政府开放数据门户（命中建筑轮廓、温室气体 GHG 排放核算等关键词碰撞结果，非温室供暖能耗实测）；③ UCI Machine Learning Repository（检索温室供暖能耗无命中）；④ ScienceDB 表面线索复核（见下方更正）及 Mendeley/Zenodo 相关检索（南非/热带/温带温室温湿多，寒区冬季供暖能耗实测开放集未命中）。
+- **原包链接张冠李戴更正（仅在此处说明一次）**：前期温室包列为待人工核验的两条 ScienceDB 寒区日光温室线索 `D-10` 与 `D-11` 经打开原页核实**链接实物不符**——`D-10`（dataSetId 前缀 `6411e5aa`）链接实物为寒区**建筑室外热舒适与室内过热**数据集《From cold stress to dual thermal risks...》，`D-11`（dataSetId 前缀 `63369446`）链接实物为 **CERN 生态站植物物候**数据集《CERN plant phenological observation data sets》，二者均与日光温室供暖无关，已**直接弃用删除**，不再以「待核验线索」保留或派人工核验。
+- **补齐真值的远期路径（仅登记一句，本次不执行）**：后续可通过定向联系相关论文作者索取冬季供暖原始逐时 CSV，或在沈阳/东北试点寒区日光温室加装热量表与电表开展实测采集；在此之前绝不伪造或冒充寒区实测供暖能耗。
+
+> 其他温室候选数据集（AGC 第 1/2/4 届、D-06/D-07/D-08/D-09 与弃用的 D-12 等）的未采用原因已登记于 [`docs/已评估未采用数据集清单.md`](docs/已评估未采用数据集清单.md)，仅作防重复调研备查、不接入模型或沙箱。
+
 ## 4. 方法边界（结果解读与使用口径）
 
 1. **“归因”分成两件事，界面分开讲**：
@@ -263,6 +309,8 @@ python scripts/generate_data.py --dictionary-only --dictionary-out docs/data_dic
 | 温室能耗待核验留痕 #3.8：冻/融土 λ=1.67/0.79（JGJ 118-2011） | 冻/融土 λ=1.67/0.79（JGJ 118-2011）｜冻/融土 λ=1.67/0.79（JGJ 118-2011） | 待核原文具体版本年份与发布时点 | 仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可 | 待核验 | 否 | [原页](https://openstd.samr.gov.cn/bzgk/std/std_list) | 官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取） |
 | 温室能耗待核验留痕 #4.2：沈阳供暖室外计算温度/采暖期/极端低温/风速 | 沈阳供暖室外计算温度/采暖期/极端低温/风速｜沈阳供暖室外计算温度/采暖期/极端低温/风速 | 待核原文具体版本年份与发布时点 | 仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可 | 待核验 | 否 | [原页](https://openstd.samr.gov.cn/bzgk/std/std_list) | 官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取） |
 | 温室能耗待核验留痕 #7.7：中国气象数据网许可/配额待核验 | 中国气象数据网许可/配额待核验｜中国气象数据网许可/配额待核验 | 待核原文具体版本年份与发布时点 | 仅登记公开来源线索与待核事项，未获原文逐项核实时不标数据开放许可 | 待核验 | 否 | [原页](https://data.cma.cn/data/index.html) | 官方标准平台/期刊官网/气象数据门户检索原页（部分正文受限或未提取） |
+| D-03 AGC 第 3 届 Koidra.AGC2022.1 非能耗管线沙箱（境外生菜温室气候控制） | 仅温湿-CO2 状态转移与异常管线测试：Tair/Rhair/CO2air/Tpipe/VentLee/VentWind + 室外 Iglob/Tout；u_heat=(Tpipe−Tair)×5 W/(m²·K) 为代理量，室外 CO2 420 ppm 为假设值｜实测 12,384 行，2022-02-01 至 2022-03-15 共 43 天跨度（5 min 名义网格带时间戳抖动，非原审核未解压估计的 15 min/35 天）；三文件 SHA-256 锁定 | 核查与自拉取日期 2026-12-30（AGC 2022 赛季加工版） | 加工仓子目录 LICENSE 原文为 MIT（Copyright 2023 Koidra Tech Inc.：https://github.com/CEAOD/Data/blob/main/GH_Lettuce/Koidra.AGC2022.1/LICENSE）；4TU 原包原页 JSON-LD 声明 CC BY 4.0（https://data.4tu.nl/datasets/21960932） | 已复核 | 否 | [原页](https://github.com/CEAOD/Data/tree/main/GH_Lettuce/Koidra.AGC2022.1) | python scripts/fetch_greenhouse_sandbox_data.py --dataset d03 --out-dir data/external/pipeline_sandbox（自拉取 + 三文件 SHA-256 校验，本体不入 git） |
+| D-05 南非东向温室拱棚温湿与风机迟滞非能耗管线沙箱（Mendeley 54htxm94bv.1） | 仅空间梯度异常与执行器迟滞告警测试：29 m 拱棚三点 DHT22 温湿 + Fan/Wet Wall State（'T'/'F'）；30°C 开 / 22°C 关 8°C 迟滞；无供暖、无 CO2、无光照实测｜v1 Full Data Set.csv 45,832 行（Time 中位间隔 301 s 约 5 min，跨午夜回绕 164 次约 165 天跨度），官方 SHA-256 锁定 | Version 1（10.17632/54htxm94bv.1；许可核查与拉取日期 2026-12-30） | 数据集页 JSON-LD 明示 CC BY 4.0（原文链接 http://creativecommons.org/licenses/by/4.0）；注意伴随论文许可 CC BY-NC-ND 不是数据许可，本仓按数据集页 CC BY 4.0 原文并坚持自拉取不镜像 | 已复核 | 否 | [原页](https://data.mendeley.com/datasets/54htxm94bv/1) | python scripts/fetch_greenhouse_sandbox_data.py --dataset d05 --out-dir data/external/pipeline_sandbox（自拉取 v1 文件并核对官方 SHA-256 e4051527575af636...） |
 <!-- END:DATA_SOURCE_TABLE -->
 
 ## 5. 可复现基准（合成数据实测输出）
@@ -354,10 +402,15 @@ python3 scripts/verify_data_sources.py --check
 pytest -q
 ```
 
+<!-- BEGIN:TEST_COUNT -->
+> **测试计数声明（口径分开）**：`pytest --collect-only` 实测收集测试项数 **126** 项；源码 AST 统计 `test_*` 函数定义数 **110** 个（差值 16 项来自 `parametrize` 展开；含非能耗管线沙箱新增测试 11 个函数）。全量通过/跳过数以实跑 `pytest -q` 汇总行为准（本地已自拉取缓存数据时真实回放测试不跳过）。
+<!-- END:TEST_COUNT -->
+
 - `tests/test_generator_and_schema.py`：生成器可复现性、分项会计恒等式、外部 CSV 全部校验/清洗/披露规则、48 行样例回传。
 - `tests/test_anomaly_and_alerts.py`：纯净合成数据上规则法 0 误报、融合策略票数单调性、**篡改/删除真值标签后预测结果逐位不变**（验证真值绝不进入预测）、预警事件分组与处置记录纯函数不可变性。
 - `tests/test_attribution_and_kpis.py`：特征白名单防内源变量泄漏、时间切分无未来泄漏、瀑布桥接残差闭合至 `1e-9`、情景方向与 OOD 标记、KPI 守恒。
 - `tests/test_cli_and_dependencies.py`：CLI 输出与 SHA-256 元数据、`requirements.txt` 与 `pyproject.toml` 依赖严格同步、包入口与部署配置存在性。
+- `tests/test_external_sandbox.py`：D-03/D-05 非能耗管线沙箱测试（温湿-CO₂ 状态转移、`u_heat` 代理量与 420 ppm 假设值边界、空间梯度与 30/22 °C 迟滞告警、硬标记 `energy_measured=false` 与 `climate_zone != Shenyang`、SHA-256 校验失败响亮报错；本地已自拉取缓存时对真实文件做全量回放，未拉取时显式跳过回放并保留全部逻辑测试）。
 - `tests/test_privacy_boundary.py`：全仓库源码/文档扫描（不含专有算法缩写、内部参数常数、外部受限项目代号、个人绝对用户路径字面量）、按测试规则仓库非豁免目录（跳过 `data/generated|raw|private|external`）内无 `.csv`/`.xlsx` 等表格数据文件（公开 ERA5 气象缓存以 `.json` 数据文件及 `.meta.json` 元数据形式存放于 `data/public/`），且无 `.env`/`secrets.toml`/`*.pem`/`*.key` 密钥文件、`.gitignore` 拦截私有数据与密钥。
 - `tests/test_app_smoke.py`：基于 Streamlit `AppTest` 的无头端到端测试——6 个视图切换、次级交互控件、预警表单保存/重置/换种子隔离、外部 CSV 带毒标签上传剥离、无分项列 CSV 全页面兜底、非法 CSV 不静默回退、48 行小样本降级渲染。
 - `tests/test_export_and_handcheck.py`：KPI 手算核对、分项守恒 `<1e-9`、P/R/F1 由整数混淆计数复算、处置记录纯函数不可变、CSV/Excel 公式注入防护与回读、表名清洗去重与冻结首行、HTML XSS 转义/自包含/两次字节一致/无 figure 泄漏、静态图在 `rcdefaults()` 下零缺字告警、公开函数 docstring 检查、`examples/` 子进程实跑不留文件、导出中心 AppTest（含 48 行无归因外部降级）。
