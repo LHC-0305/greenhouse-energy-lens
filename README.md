@@ -51,6 +51,7 @@
 ```bash
 python -m pip install -r requirements.txt
 streamlit run app.py
+python3 scripts/verify_data_sources.py --check
 pytest -q
 python scripts/export_readme_figures.py --check   # 秒级离线核验本页全部基准数字与 4 张结果图
 ```
@@ -349,6 +350,7 @@ python examples/anomaly_detection_and_alerts.py    # 异常检测、预警流转
 pip install -r requirements-dev.txt
 ruff check .
 ruff format --check .
+python3 scripts/verify_data_sources.py --check
 pytest -q
 ```
 
